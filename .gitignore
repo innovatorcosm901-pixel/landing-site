@@ -1,2 +1,8 @@
 /agent.md
 /PROMPT_MINIMAX.md
+/PROMPT_MINIMAX_FIX.md
+/bronsun-images.zip
+/bronsun-images/
+/node_modules/
+/img/*
+!/img/landing/
