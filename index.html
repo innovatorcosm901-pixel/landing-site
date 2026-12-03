@@ -27,7 +27,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--canvas); color: var(--ink); font: 300 var(--copy)/1.16 var(--body); }
-main { width: min(100%, 1920px); margin-inline: auto; overflow: clip; }
+main { overflow: clip; }
 h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
 ul { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
@@ -211,7 +211,7 @@ img { display: block; max-width: 100%; height: auto; }
 .numbers { overflow: clip; padding-block: calc(37 * var(--u)) calc(113 * var(--u)); background: linear-gradient(#111 70%,#060606); }
 .numbers__title { text-align: right; font-size: var(--medium); scale: 1.095 1; transform-origin: right center; }
 .numbers__window { margin-top: calc(61 * var(--u)); }
-.metrics { align-items: start; gap: calc(98 * var(--u)); padding-inline: var(--edge); }
+.metrics { align-items: start; gap: calc(98 * var(--u)); padding-inline: max(var(--edge), calc((100vw - 1800px) / 2)); }
 .metric { flex: none; min-width: calc(232 * var(--u)); text-transform: uppercase; }
 .metric:first-child { min-width: calc(610 * var(--u)); }
 .metric:nth-child(3) { min-width: calc(622 * var(--u)); }
@@ -235,7 +235,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 .program { background: #111; padding-block: calc(25 * var(--u)) calc(107 * var(--u)); scroll-margin-top: min(22vh, calc(160 * var(--u))); }
 .program__title { color: #515151; text-align: right; scale: 1.095 1; transform-origin: right center; }
-.program__track { margin-top: calc(50 * var(--u)); gap: calc(159 * var(--u)); padding-inline: var(--edge); }
+.program__track { margin-top: calc(50 * var(--u)); gap: calc(159 * var(--u)); padding-inline: max(var(--edge), calc((100vw - 1800px) / 2)); }
 .program__card { flex: none; display: grid; align-content: start; justify-items: end; width: var(--card-w, calc(900 * var(--u))); gap: calc(22 * var(--u)); }
 .program__card h3 { width: min(var(--head-w, 100%), 100%); font: 500 clamp(19px, 2.5vw, 48px)/1.08 var(--display); color: var(--teal); text-transform: uppercase; letter-spacing: 0; text-align: right; scale: 1.095 1; transform-origin: right center; }
 .program__card p { width: var(--text-w, 100%); margin-inline-start: auto; text-align: right; }
@@ -381,7 +381,13 @@ img { display: block; max-width: 100%; height: auto; }
   .hall__grid, .scale__lead, .venue__right, .program__card p, .dress__silver, .forwhom__lead, .forwhom__notes {
     font-size: clamp(14px, 1.4584vw, 28px);
   }
-  .hero__inner { min-height: calc(950 * var(--u)); padding-top: calc(190 * var(--u)); }
+  :is(.hero, .venue__scene, .dress, .see, .finale) .visual img { object-fit: contain; }
+  .hero { aspect-ratio: 1920 / 1119; }
+  .venue__scene { aspect-ratio: 1920 / 1288; }
+  .dress { aspect-ratio: 1920 / 1946; }
+  .see { aspect-ratio: 1920 / 1576; }
+  .finale { aspect-ratio: 1920 / 1791; }
+  .hero__inner { min-height: 0; padding-top: calc(190 * var(--u)); }
   .hero__title { row-gap: 0; line-height: 1.2; }
   .hero__title span:first-child { margin-inline-start: calc(-7 * var(--u)); }
   .hero__detail { padding-left: calc(31 * var(--u)); margin-top: calc(43 * var(--u)); }
@@ -400,6 +406,7 @@ img { display: block; max-width: 100%; height: auto; }
 
   .scale__inner { padding-top: calc(193 * var(--u)); }
   .scale__earring { width: min(40%, calc(.75 * var(--photo-frame))); }
+  .scale__earring img { object-fit: contain; object-position: center bottom; }
   .scale__blue { width: min(27%, calc(.75 * var(--photo-frame))); }
   .scale__mirror { width: min(29%, calc(.68 * var(--photo-frame))); }
   .scale__title, .numbers__title, .numbers__note { line-height: 1.1; }
@@ -425,6 +432,7 @@ img { display: block; max-width: 100%; height: auto; }
   .dress__text { margin-top: calc(65 * var(--u)); }
 
   .forwhom { padding-top: calc(37 * var(--u)); }
+  .guests__small { margin-top: calc(-260 * var(--u)); }
   .forwhom__title { line-height: 1.1; }
   .forwhom__lead { margin-top: calc(16 * var(--u)); width: min(100%, calc(901 * var(--u))); line-height: 1.2; }
   .forwhom__notes { margin-top: calc(35 * var(--u)); line-height: 1.2; }
@@ -449,7 +457,6 @@ img { display: block; max-width: 100%; height: auto; }
   .finale__title span { white-space: nowrap; }
   .finale__title span:nth-child(3) { scale: .94 1; }
   .finale__sign { margin-top: calc(181 * var(--u)); line-height: 1.1; }
-  .footer__nav > :first-child { justify-self: start; position: relative; top: calc(-175 * var(--u)); }
 }
 
 @media (max-width: 767px) {
