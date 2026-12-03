@@ -214,6 +214,8 @@ img { display: block; max-width: 100%; height: auto; }
 .program__card h3 { font: 500 clamp(19px, 2.5vw, 48px)/1.08 var(--display); color: var(--teal); text-transform: uppercase; letter-spacing: -.045em; }
 .program__card p { text-align: right; }
 .program__card p + p { margin-top: .55em; }
+.program__card--mobile { display: none; }
+.mobile-break { display: none; }
 
 .dress { display: grid; align-items: end; min-height: calc(1946 * var(--u)); background: #13171a; }
 .dress::after { content: ""; position: absolute; z-index: 0; inset: 38% 0 0; background: linear-gradient(transparent 27%, #07070755 67%, #111); }
@@ -327,73 +329,107 @@ img { display: block; max-width: 100%; height: auto; }
 [data-parallax] { translate: 0 var(--parallax-y, 0px); }
 
 @media (max-width: 767px) {
+  :root { --m: clamp(.87px, 100vw / 390, 1.24px); --edge: clamp(12px, 3.08vw, 20px); --copy: clamp(14px, 3.59vw, 16px); }
+  .ticker { height: calc(18 * var(--m)); }
+  .ticker-track span { font-size: clamp(10px, 2.56vw, 12px); }
   .menu-panel__inner { grid-template-columns: 29% minmax(0, 1fr); min-height: 240px; padding-block: 70px 30px; }
   .menu-art--portrait { width: 24%; max-width: 124px; top: 65px; left: 3%; }
   .menu-art--blue { width: 16%; max-width: 84px; top: 120px; left: 11%; }
   .nav-links { width: 100%; gap: 10px 8px; }
   .nav-links a { font-size: clamp(12px, 3.2vw, 21px); overflow-wrap: anywhere; }
-  .hero { display: grid; min-height: 550px; min-height: min(740px, 88svh); }
+  .hero { display: grid; min-height: calc(736 * var(--m)); }
   .hero .visual img { object-position: 63% center; }
-  .hero::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent,#07070799); }
-  .hero__inner { align-content: end; padding-block: 117px 37px; }
-  .hero__title { row-gap: 5px; font-size: clamp(32px, 9.4vw, 72px); }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0002, transparent 38%, #07070770); pointer-events: none; }
+  .hero__inner { align-content: start; padding-block: calc(356 * var(--m)) 34px; }
+  .hero__title { row-gap: calc(4 * var(--m)); font-size: clamp(34px, 10.26vw, 48px); line-height: 1.15; }
   .hero__title span, .meet__title, .hall__title, .scale__title, .numbers__title, .forwhom__title, .tickets__title, .finale__title span { scale: none; }
-  .hero__detail { grid-column: 1/-1; justify-self: end; width: min(65%, 350px); padding-left: 0; margin-top: 26px; }
-  .hero__detail .cta { margin-top: 12px; padding-inline: 8px; }
-  .meet__inner { display: block; position: relative; padding-block: 40px 125px; }
-  .meet__lead, .meet__aside { max-width: 82%; }
-  .meet__aside { margin-left: auto; margin-top: 15px; }
-  .meet__title { margin-top: 22px; }
-  .meet__shot { width: 50%; bottom: -65px; }
-  .hall__inner { padding-block: 37px 38px; }
-  .hall__title { padding-left: 0; max-width: 88%; }
-  .hall__grid { grid-template-columns: 1fr; gap: 15px; margin-top: 24px; }
-  .hall__grid p:last-child { margin-top: 0; }
-  .carousel__caption { top: 18px; }
-  .carousel__first { width: 100vw; min-height: clamp(300px, 65vw, 495px); }
-  .carousel__first .party-group { width: 50%; top: 20%; }
-  .carousel__first .party-check { width: 24%; bottom: 14%; }
-  .carousel__first .party-table { width: 45%; bottom: 8%; left: 25%; }
-  .carousel__first .party-guests { width: 30%; bottom: 20%; }
-  .carousel__item { padding-block: 70px 20px; }
-  .scale__inner { padding-block: 47px 25px; }
-  .scale__lead { width: min(93%, 560px); margin: 18px 0 23px auto; }
-  .scale__media { --photo-frame: clamp(280px, 83vw, 515px); }
-  .scale__caption { font-size: clamp(13px, 3.25vw, 19px); }
-  .scale__caption { width: 65%; }
-  .scale__earring { width: 57%; }
-  .scale__blue { width: 32%; left: 49%; }
-  .scale__mirror { width: 32%; right: 0; bottom: 15%; }
+  .hero__title span { scale: 1.13 1; }
+  .hero__detail { grid-column: 1/-1; width: min(100%, 468px); padding: 0; margin-top: calc(14 * var(--m)); }
+  .hero__lead { font-size: clamp(12px, 3.08vw, 15px); line-height: 1.16; }
+  .hero__detail .cta { --button-width: 218px; margin-top: 13px; padding-inline: 8px; }
+  .meet { min-height: calc(715 * var(--m)); }
+  .meet .stars { height: 85%; }
+  .meet__inner { display: block; position: relative; padding-block: calc(98 * var(--m)) 0; }
+  .meet__lead { max-width: 93%; font-size: var(--copy); }
+  .meet__aside { max-width: calc(280 * var(--m)); margin-left: auto; margin-top: 12px; font-size: clamp(12px, 3.08vw, 15px); }
+  .meet__title { margin-top: calc(83 * var(--m)); font-size: clamp(29px, 9.74vw, 44px); }
+  .meet__shot { position: relative; inset: auto; width: calc(370 * var(--m)); margin: calc(38 * var(--m)) 0 0 30%; }
+  .party { background: linear-gradient(165deg, #121212, #242424 58%, #101112); }
+  .hall__inner { padding-block: 4px calc(22 * var(--m)); }
+  .hall__title { padding-left: 0; font-size: clamp(30px, 9.74vw, 44px); }
+  .hall__title span { color: var(--teal); }
+  .hall__grid { grid-template-columns: minmax(0, 1fr); gap: calc(34 * var(--m)); margin-top: 12px; }
+  .hall__grid p:first-child { max-width: calc(332 * var(--m)); }
+  .hall__grid p:last-child { max-width: calc(281 * var(--m)); margin: 0 0 0 auto; }
+  .carousel__caption { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .carousel__track { align-items: start; gap: calc(12 * var(--m)); }
+  .carousel__first { display: flex; gap: calc(5 * var(--m)); width: max-content; min-height: calc(220 * var(--m)); }
+  .carousel__first figure { position: relative; inset: auto; flex: none; }
+  .carousel__first .party-check { order: -1; width: calc(170 * var(--m)); margin-inline-start: calc(-67 * var(--m)); }
+  .carousel__first .party-group { width: calc(207 * var(--m)); margin-top: calc(28 * var(--m)); }
+  .carousel__first .party-table { width: calc(230 * var(--m)); margin-top: calc(11 * var(--m)); }
+  .carousel__first .party-guests { width: calc(154 * var(--m)); }
+  .carousel__item { width: calc(210 * var(--m)); padding-block: calc(10 * var(--m)); }
+  .carousel__item:nth-child(odd) { width: calc(176 * var(--m)); }
+  .scale__inner { min-height: calc(843 * var(--m)); padding-block: calc(152 * var(--m)) 25px; }
+  .scale__title { font-size: clamp(27px, 8.2vw, 38px); }
+  .scale__lead { width: min(93%, 480px); margin: 18px 0 24px auto; }
+  .scale__media { --photo-frame: clamp(315px, 94.4vw, 486px); }
+  .scale__caption { width: 65%; font-size: clamp(12px, 3.08vw, 16px); }
+  .scale__earring { width: 75%; }
+  .scale__blue { width: 43%; left: 81%; bottom: 12%; }
+  .scale__mirror { width: 41%; right: -14%; bottom: 38%; }
   .scale__chrome { width: min(48%, calc(.53 * var(--photo-frame))); top: 22%; left: 29%; }
   .scale__crystal { width: 31%; top: 12%; right: 0; }
   .scale__profile { width: min(31%, calc(.32 * var(--photo-frame))); left: 3%; }
   .scale__party { width: min(41%, calc(.38 * var(--photo-frame))); right: 1%; }
-  .numbers { padding-block: 25px 48px; }
-  .numbers__window { margin-top: 23px; }
-  .metrics { gap: 30px; padding-inline: var(--edge); }
+  .numbers { padding-block: calc(29 * var(--m)) calc(42 * var(--m)); background: linear-gradient(#000,#252525); }
+  .numbers__title { font-size: clamp(26px, 8.2vw, 38px); }
+  .numbers__window { margin-top: calc(33 * var(--m)); }
+  .metrics { gap: calc(44 * var(--m)); padding-inline: var(--edge); }
   .metric, .metric:first-child, .metric:nth-child(3) { min-width: auto; }
-  .numbers__note { margin-top: 34px; }
-  .venue__scene { min-height: clamp(385px, 73vw, 630px); }
-  .venue__labels { padding-bottom: 25px; }
-  .venue__sub { margin-top: 10px; }
-  .venue__body { display: block; padding-block: 30px 0; }
-  .venue__collage { width: 72%; }
-  .venue__collage > :first-child { margin-left: -13%; }
-  .venue__right { margin: -8% 0 0 auto; width: 92%; gap: 17px; }
-  .venue__right figure { width: 88%; }
-  .program { padding-block: 36px 36px; }
-  .program__track { gap: 25px; margin-top: 21px; padding-inline: var(--edge); }
-  .program__card { width: min(77vw, 460px); gap: 12px; }
+  .metric:first-child { min-width: calc(298 * var(--m)); }
+  .metric dt { font-size: clamp(41px, 12.31vw, 58px); }
+  .metric dd { font-size: clamp(19px, 6.15vw, 28px); }
+  .numbers__note { margin-top: calc(33 * var(--m)); font-size: clamp(21px, 6.15vw, 29px); }
+  .mobile-break { display: initial; }
+  .desktop-break { display: none; }
+  .venue { background: #0e0e0e; }
+  .venue__scene { min-height: calc(595 * var(--m)); }
+  .venue__scene::after { background: linear-gradient(#25252599 0%, transparent 50%, #0e0e0e 98%); }
+  .venue__labels { padding-block: 45px 0; }
+  .venue__title { text-align: left; font-size: clamp(22px, 6.65vw, 33px); }
+  .venue__sub { margin-top: 6px; font-size: clamp(20px, 6.15vw, 29px); }
+  .venue__story { display: block; margin-top: 14px; color: var(--teal); font-size: clamp(22px, 6.65vw, 33px); }
+  .venue__body { display: block; padding-block: calc(46 * var(--m)) calc(65 * var(--m)); }
+  .venue__collage { width: 100%; grid-template-columns: repeat(2, 60%); margin-left: -18%; }
+  .venue__collage > :first-child { width: 100%; margin: calc(100 * var(--m)) 0 0; }
+  .venue__right { margin: calc(28 * var(--m)) 0 0 auto; width: 100%; gap: 16px; }
+  .venue__right > div { max-width: calc(327 * var(--m)); }
+  .venue__right figure { width: 100%; }
+  .program { padding-block: 0 calc(64 * var(--m)); }
+  .program__title { text-align: center; font-size: clamp(33px, 10.77vw, 50px); }
+  .program .scroll-window { overflow: clip; }
+  .program__track { display: grid; width: 100%; gap: calc(47 * var(--m)); margin-top: calc(40 * var(--m)); padding-inline: var(--edge); }
+  .program__card { width: min(100%, calc(327 * var(--m))); gap: 10px; }
+  .program__card--mobile { display: grid; }
+  .program__card:nth-child(even) { justify-self: end; text-align: right; }
+  .program__card h3 { font-size: clamp(21px, 6.15vw, 29px); }
+  .program__card p { text-align: inherit; }
   .dress { min-height: 0; }
-  .dress .visual img { object-position: 48% top; }
-  .dress__inner { padding-block: clamp(235px, 66vw, 500px) 37px; }
-  .dress__kicker { margin-top: 24px; }
-  .dress__code { margin-top: 20px; }
-  .dress__silver { width: 85%; margin-top: 15px; }
-  .dress__text { margin-top: 23px; }
-  .forwhom { padding-block: 24px 40px; }
-  .forwhom__lead { width: 84%; margin-top: 13px; }
-  .forwhom__stage { min-height: 0; margin-top: 0; padding-top: 19px; }
+  .dress .visual { height: calc(786 * var(--m)); }
+  .dress .visual img { object-position: center bottom; }
+  .dress::after { inset: 0; background: linear-gradient(#0009 0%, transparent 15%, transparent 51%, #0a0a0a 70%); }
+  .dress__inner { padding-block: calc(393 * var(--m)) calc(49 * var(--m)); }
+  .dress__title { font-size: clamp(32px, 9.74vw, 45px); }
+  .dress__kicker { margin-top: 24px; font-size: clamp(19px, 5.38vw, 27px); }
+  .dress__code { margin-top: calc(54 * var(--m)); font-size: clamp(28px, 8.72vw, 42px); }
+  .dress__silver { width: min(86%, calc(289 * var(--m))); margin-top: calc(40 * var(--m)); }
+  .dress__text { width: min(100%, calc(327 * var(--m))); margin: calc(48 * var(--m)) auto 0; font-size: clamp(21px, 6.15vw, 29px); }
+  .forwhom { padding-block: calc(35 * var(--m)) calc(55 * var(--m)); background: #0a0a0a; }
+  .forwhom__title { font-size: clamp(27px, 8.72vw, 40px); }
+  .forwhom__lead { width: min(92%, calc(289 * var(--m))); margin-top: 20px; }
+  .forwhom__stage { min-height: 0; margin-top: 0; padding-top: 38px; }
   .guests__small { margin-top: -22px; }
   .guests__earring { margin-left: -25%; }
   .guests__signature { grid-column: 3/-1; margin-top: 10px; }
@@ -403,7 +439,7 @@ img { display: block; max-width: 100%; height: auto; }
   .forwhom__notes { grid-column: 1/10; grid-row: 3; margin-top: 18px; }
   .plan__background { height: 100%; }
   .plan__background img { object-position: 34% center; }
-  .plan__inner { padding-block: 35px 42px; }
+  .plan__inner { padding-block: calc(53 * var(--m)) calc(54 * var(--m)); }
   .plan__title, .plan__lead, .plan__lead-big, .plan__year, .plan__rest { scale: none; }
   .plan__title { font-size: clamp(22px, 6.7vw, 40px); }
   .plan__row { margin-top: 30px; grid-template-columns: 12% 1fr; gap: 6px; }
@@ -411,26 +447,28 @@ img { display: block; max-width: 100%; height: auto; }
   .plan__year { margin-top: 32px; }
   .plan__quote-box { width: 100%; margin-top: 33px; }
   .plan__quote-box .cta { --button-width: 240px; margin-top: 15px; }
-  .see { min-height: 0; }
-  .see__inner { padding-block: 14px 94px; }
+  .see { min-height: calc(565 * var(--m)); }
+  .see__inner { padding-block: calc(24 * var(--m)) calc(106 * var(--m)); }
   .see__lead { width: 93%; margin-top: 17px; }
   .see__row { flex-wrap: wrap; margin-top: 28px; gap: 7px; }
   .see__greeting { font-size: clamp(19px, 5vw, 37px); }
   .see__soon { margin-top: 17px; max-width: 92%; }
   .see__actions { margin-top: 17px; }
   .see__actions .cta { width: min(100%, 290px); }
-  .tickets__inner { padding-bottom: 46px; }
+  .tickets__inner { padding-bottom: calc(56 * var(--m)); }
   .tickets__title { margin-top: -.5em; }
   .tickets__lead { margin-top: 25px; }
   .ticket-stage { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-block: 25px 26px; }
-  .ticket-stage.is-animated .ticket { grid-area: auto; width: 100%; }
+  .ticket-stage.is-animated .ticket { grid-area: auto; width: 100%; translate: none; }
   .ticket-stage.is-animated .ticket-benefits { grid-area: auto; width: 100%; opacity: 1; translate: none; }
+  .ticket-benefits { max-width: 430px; line-height: 1.4; }
   .ticket__cta .cta { width: min(100%, 260px); }
   .finale { min-height: 480px; }
   .finale .visual img { object-position: 55% center; }
   .finale__inner { padding-block: clamp(210px, 56vw, 400px) 52px; }
   .finale__sign { margin-top: 29px; }
-  .footer__inner { padding-block: 32px 26px; gap: 20px; }
+  .footer__inner { padding-block: 32px 26px; gap: 22px; }
+  .footer__nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .footer__legal { grid-template-columns: 1fr auto; }
   .footer__legal-links { grid-column: 1/-1; text-align: left; }
 }
@@ -518,7 +556,7 @@ img { display: block; max-width: 100%; height: auto; }
       </div>
     </section>
     <section class="reasons" id="reasons" aria-labelledby="gallery-title">
-      <div class="scroll-scene" data-scroll-scene data-pace=".47">
+      <div class="scroll-scene" data-scroll-scene data-pace=".47" data-mobile-pace=".35">
         <div class="scroll-frame">
           <div class="carousel__caption wrap">
             <h2 class="display" id="gallery-title" data-reveal>Поводов для праздника<br>у нас накопилось достаточно</h2>
@@ -569,10 +607,10 @@ img { display: block; max-width: 100%; height: auto; }
   </section>
 
   <section class="numbers" id="numbers" aria-labelledby="numbers-title">
-    <div class="scroll-scene" data-scroll-scene data-pace="1.25">
+    <div class="scroll-scene" data-scroll-scene data-pace="1.25" data-mobile-pace=".72">
       <div class="scroll-frame">
         <div class="wrap">
-          <h2 class="numbers__title display silver" id="numbers-title" data-reveal="left">Первый сезон<br>в цифрах</h2>
+          <h2 class="numbers__title display silver" id="numbers-title" data-reveal="left" data-mobile-distance="64">Первый сезон<br>в цифрах</h2>
         </div>
         <div class="numbers__window scroll-window" tabindex="0" aria-label="Показатели первого сезона">
           <dl class="metrics scroll-track">
@@ -585,7 +623,7 @@ img { display: block; max-width: 100%; height: auto; }
       </div>
     </div>
     <div class="wrap">
-      <p class="numbers__note display" data-reveal="right">А итоги второго сезона<br>оставим для нашей<br>встречи</p>
+      <p class="numbers__note display" data-reveal="right">А итоги второго<br class="mobile-break"> сезона<br class="desktop-break"> оставим<br class="mobile-break"> для нашей<br> встречи</p>
     </div>
   </section>
 
@@ -593,8 +631,8 @@ img { display: block; max-width: 100%; height: auto; }
     <div class="venue__scene layered">
       <div class="visual" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="img/landing/venue-small.webp"><img src="img/landing/venue.webp" width="1920" height="1288" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="venue__labels wrap">
-        <h2 class="venue__title display" data-reveal>Где встречаемся?</h2>
-        <p class="venue__sub display" data-reveal="right">В пространстве, где оживет<br>история BRONSUN</p>
+        <h2 class="venue__title display" data-reveal data-mobile-reveal="left" data-mobile-distance="68">Где встречаемся?</h2>
+        <p class="venue__sub display" data-reveal="right">В пространстве,<br class="mobile-break"> где оживет<br class="desktop-break"><span class="venue__story">история BRONSUN</span></p>
       </div>
     </div>
     <div class="venue__body wrap">
@@ -618,7 +656,7 @@ img { display: block; max-width: 100%; height: auto; }
         <div class="wrap"><h2 class="program__title display" id="program-title" data-reveal="left">Что будет</h2></div>
         <div class="scroll-window" tabindex="0" aria-label="Программа выпускного">
           <ul class="program__track scroll-track">
-            <li class="program__card" data-reveal>
+            <li class="program__card" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
               <h3>01. Момент признания</h3>
               <div>
                 <p>Тот самый момент, которого многие из вас ждали последние месяцы.</p>
@@ -626,9 +664,32 @@ img { display: block; max-width: 100%; height: auto; }
                 <p>И, конечно, поблагодарим тех, кто был рядом с вами на протяжении всего сезона.</p>
               </div>
             </li>
-            <li class="program__card" data-reveal data-lag="1">
+            <li class="program__card" data-reveal data-lag="1" data-mobile-reveal="left" data-mobile-distance="52">
               <h3>02. Серебряная дорожка</h3>
               <p>Вы два сезона создавали красивый контент, подбирали образы для моделей и искали удачные ракурсы. В этот вечер главными героями съёмки будете вы. Фотографы, видеографы и немного светской хроники BRONSUN.</p>
+            </li>
+            <li class="program__card program__card--mobile" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
+              <h3>03. Иммерсивное шоу</h3>
+              <p>Главное открытие вечера. Покажем, какой путь мы прошли вместе, сколько людей стали частью проекта и сколько всего произошло за два сезона. Рассказывать больше пока не будем. Это нужно увидеть.</p>
+            </li>
+            <li class="program__card program__card--mobile" data-reveal data-mobile-reveal="left" data-mobile-distance="52">
+              <h3>04. Стена воспоминаний</h3>
+              <p>Соберём на одной стене фотографии, лучшие работы, знакомые лица и любимые моменты двух сезонов. Ищите себя, находите своих и обязательно фотографируйтесь.</p>
+            </li>
+            <li class="program__card program__card--mobile" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
+              <h3>05. О будущем</h3>
+              <p>Приоткроем планы BRONSUN, расскажем о том, что готовим для мастеров, и поделимся новостями о развитии нашего сообщества.</p>
+            </li>
+            <li class="program__card program__card--mobile" data-reveal data-mobile-reveal="left" data-mobile-distance="52">
+              <h3>06. Глиттер-бар</h3>
+              <p>Если вашему образу не хватает немного блеска, добавим его на месте. В зоне встречи гостей будут работать визажисты. Серебряные акценты, стразы и сияющие детали вполне уместны. Сегодня можно чуть больше, чем обычно.</p>
+            </li>
+            <li class="program__card program__card--mobile" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
+              <h3>07. А теперь празднуем</h3>
+              <div>
+                <p>Официальная часть закончится, но вечер продолжится. Музыка, коктейли, танцы, фотографии и разговоры, на которые нам всегда не хватало времени в рамках проекта.</p>
+                <p>И ещё несколько сюрпризов, о которых вы узнаете на месте.</p>
+              </div>
             </li>
           </ul>
         </div>
@@ -637,7 +698,7 @@ img { display: block; max-width: 100%; height: auto; }
   </section>
 
   <section class="dress layered" id="dress">
-    <div class="visual" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="img/landing/dress-small.webp"><img src="img/landing/dress.webp" width="1920" height="1946" alt="" loading="lazy" decoding="async"></picture></div>
+    <div class="visual" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="img/landing/dress-mobile.webp"><img src="img/landing/dress.webp" width="1920" height="1946" alt="" loading="lazy" decoding="async"></picture></div>
     <div class="dress__inner wrap">
       <h2 class="dress__title display" data-reveal="right">В чем<br>приходить</h2>
       <p class="dress__kicker display" data-reveal="right">Сегодня блистаем.<br>В буквальном смысле.</p>
@@ -823,6 +884,9 @@ img { display: block; max-width: 100%; height: auto; }
     element,
     lag: Number(element.dataset.lag || 0),
     direction: element.dataset.reveal,
+    mobileDirection: element.dataset.mobileReveal ?? element.dataset.reveal,
+    mobileDistance: Number(element.dataset.mobileDistance || 17),
+    programCard: element.matches('.program__card'),
     x: 0,
     y: 0,
     opacity: 1
@@ -842,6 +906,7 @@ img { display: block; max-width: 100%; height: auto; }
       start: Number(photo.dataset.photoIn ?? photo.dataset.photoOut)
     })),
     pace: Number(scene.dataset.pace) || 1,
+    mobilePace: Number(scene.dataset.mobilePace) || 0,
     travel: 0,
     distance: 0,
     top: 0
@@ -854,12 +919,14 @@ img { display: block; max-width: 100%; height: auto; }
 
   const measureScenes = () => {
     const viewportHeight = window.innerHeight;
+    const desktop = wide.matches;
     for (const item of scenes) {
       const travel = item.track ? Math.max(0, item.track.scrollWidth - item.viewport.clientWidth) : 0;
       const frameHeight = item.frame.offsetHeight;
-      const active = !reduced.matches && (item.swap || (wide.matches && travel > 1)) && frameHeight < viewportHeight - 22;
+      const pace = desktop ? item.pace : item.mobilePace;
+      const active = !reduced.matches && (item.swap || (pace > 0 && travel > 1)) && frameHeight < viewportHeight - 22;
       item.travel = active ? travel : 0;
-      item.distance = active ? (item.swap ? Math.max(350, frameHeight * .95) : Math.max(195, travel * item.pace)) : 0;
+      item.distance = active ? (item.swap ? Math.max(350, frameHeight * .95) : Math.max(195, travel * pace)) : 0;
       item.top = Math.max(0, (viewportHeight - frameHeight) / 2);
       item.scene.classList.toggle('is-pinned', active);
       if (active) {
@@ -876,9 +943,10 @@ img { display: block; max-width: 100%; height: auto; }
   const paint = time => {
     frameId = 0;
     const enabled = !reduced.matches;
+    const desktop = wide.matches;
     if (measure) {
       measureScenes();
-      ticketStage.classList.toggle('is-animated', enabled);
+      ticketStage.classList.toggle('is-animated', enabled && desktop);
       measure = false;
     }
     const vh = window.innerHeight;
@@ -897,14 +965,16 @@ img { display: block; max-width: 100%; height: auto; }
       if (!enabled) return { x: 0, y: 0, opacity: 1 };
       const box = item.element.getBoundingClientRect();
       const top = box.top - item.y + scrollLag;
-      const enter = smooth(clamp((vh - item.lag * Math.min(21, vh * .025) - top) / (vh * .28)));
+      const enterRange = !desktop && item.programCard ? .14 : .28;
+      const enter = smooth(clamp((vh - item.lag * Math.min(21, vh * .025) - top) / (vh * enterRange)));
       const leave = smooth(clamp((top + box.height) / (vh * .17)));
       const opacity = Math.min(enter, leave);
-      const size = wide.matches ? 38 : 17;
+      const direction = desktop ? item.direction : item.mobileDirection;
+      const size = desktop ? 38 : item.mobileDistance;
       return {
         opacity,
-        x: (1 - opacity) * size * (item.direction === 'right' ? -1 : item.direction === 'left' ? 1 : 0),
-        y: item.direction ? 0 : size * (leave - enter)
+        x: (1 - opacity) * size * (direction === 'right' ? -1 : direction === 'left' ? 1 : 0),
+        y: direction ? 0 : size * (leave - enter)
       };
     });
     const progress = scenes.map(item => item.distance
@@ -922,11 +992,9 @@ img { display: block; max-width: 100%; height: auto; }
     const headingSeam = titleBox.height * (1.04 - 1.08 * dropProgress);
     headingDrop = enabled ? seam - headingSeam : 0;
     const stageTop = ticketStage.getBoundingClientRect().top + scrollLag;
-    const ticketProgress = enabled ? smooth(clamp((vh * .7 - stageTop) / (vh * .54))) : 0;
+    const ticketProgress = enabled && desktop ? smooth(clamp((vh * .7 - stageTop) / (vh * .54))) : 0;
     // At 1920px the exported ticket ends 993.5px right of its centered position.
-    const ticketShift = ticketProgress * (wide.matches
-      ? Math.min(window.innerWidth, 1920) * (993.5 / 1920)
-      : ticketStage.clientWidth * .42);
+    const ticketShift = ticketProgress * Math.min(window.innerWidth, 1920) * (993.5 / 1920);
     const benefitsProgress = smooth(clamp((ticketProgress - .38) / .58));
 
     elements.forEach((item, index) => {
