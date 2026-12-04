@@ -10,6 +10,7 @@
   <style>
 :root {
   color-scheme: dark;
+  font-synthesis: none;
   --canvas: #111;
   --ink: #fff;
   --teal: #00ffff;
@@ -41,14 +42,8 @@ img { display: block; max-width: 100%; height: auto; }
 .wrap { width: min(100%, 1920px); margin-inline: auto; padding-inline: var(--edge); }
 .display { font: 500 var(--large)/1.08 var(--display); letter-spacing: 0; text-transform: uppercase; }
 .small-display { font: 500 clamp(17px, 1.67vw, 32px)/1.13 var(--display); letter-spacing: 0; }
-/* В комплекте Normalidad UltraExtended отдаётся одним тонким начертанием,
-   а в макете заголовки набраны весом 500 — плотность штриха добираем обводкой.
-   Прописные в макете плотнее строчных, поэтому у капитали разная обводка. */
-.display, .ticker-track span, .nav-links a, .cta, .metric dt, .metric dd,
-.program__card h3 { -webkit-text-stroke: .1em; paint-order: stroke fill; }
-.small-display, .ticket-benefits { -webkit-text-stroke: .04em; paint-order: stroke fill; }
 .accent { color: var(--teal); }
-.silver { color: #c9cdd5; color: transparent; background: var(--silver); background-clip: text; -webkit-text-stroke-color: #c9cdd5; }
+.silver { color: #c9cdd5; color: transparent; background: var(--silver); background-clip: text; }
 .visual { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .visual picture, .visual img { width: 100%; height: 100%; object-fit: cover; }
 .layered { position: relative; isolation: isolate; overflow: clip; }
@@ -111,9 +106,13 @@ img { display: block; max-width: 100%; height: auto; }
 
 .hero { background: #161d1f; }
 .hero .visual img { object-position: center; }
+.hero::after {
+  content: ""; position: absolute; inset: auto 0 0; height: clamp(52px, 8vw, 154px);
+  background: linear-gradient(transparent, #111); pointer-events: none;
+}
 .hero__inner { min-height: calc(997 * var(--u)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; padding-block: calc(239 * var(--u)) calc(60 * var(--u)); }
 .hero__title { grid-column: 1/-1; display: grid; row-gap: calc(10 * var(--u)); line-height: 1.12; }
-.hero__title span { display: block; width: fit-content; scale: 1.095 1; transform-origin: left center; }
+.hero__title span { display: block; width: fit-content; transform-origin: left center; }
 .hero__title span:nth-child(2) { justify-self: end; transform-origin: right center; }
 .hero__detail { grid-column: 2; width: min(100%, 530px); padding-left: calc(28 * var(--u)); margin-top: calc(36 * var(--u)); }
 .hero__lead { font-size: clamp(15px, 1.25vw, 24px); text-transform: uppercase; }
@@ -127,11 +126,11 @@ img { display: block; max-width: 100%; height: auto; }
 
 .meet, .scale, .plan { background: #111; }
 .stars { background: url("img/landing/stars.webp") center / cover no-repeat; }
-.meet .stars { inset: -2% 0; height: 104%; opacity: .46; }
+.meet .stars { opacity: .46; mask-image: linear-gradient(transparent, #000 clamp(64px, 8vw, 154px)); }
 .meet { overflow: visible; z-index: 1; }
 .meet__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); padding-block: calc(83 * var(--u)) calc(135 * var(--u)); min-height: calc(887 * var(--u)); }
 .meet__lead { grid-column: 1/7; max-width: calc(780 * var(--u)); }
-.meet__title { grid-column: 3/-1; justify-self: end; text-align: right; color: #ced0d3; scale: 1.095 1; transform-origin: right center; }
+.meet__title { grid-column: 3/-1; justify-self: end; text-align: right; color: #ced0d3; transform-origin: right center; }
 .meet__aside { grid-column: 6/-1; justify-self: end; text-align: right; max-width: calc(1060 * var(--u)); margin-top: calc(26 * var(--u)); }
 .meet__shot { position: absolute; bottom: calc(-331 * var(--u)); right: 0; width: min(34%, 656px); pointer-events: none; }
 
@@ -154,7 +153,7 @@ img { display: block; max-width: 100%; height: auto; }
   mask-image: linear-gradient(transparent, #000 43%, #000 calc(100% - var(--party-fade-out)), transparent);
 }
 .hall__inner { padding-block: calc(66 * var(--u)) calc(92 * var(--u)); }
-.hall__title { padding-left: calc(94 * var(--u)); scale: 1.095 1; transform-origin: left center; }
+.hall__title { padding-left: calc(94 * var(--u)); transform-origin: left center; }
 .hall__title span { color: var(--teal); }
 .hall__grid { display: grid; grid-template-columns: 44% 47%; justify-content: space-between; gap: 20px; margin-top: calc(57 * var(--u)); }
 .hall__grid p:last-child { margin-top: calc(110 * var(--u)); text-align: right; }
@@ -185,7 +184,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 .scale .stars { inset: -2% 0; height: 104%; opacity: .46; }
 .scale__inner { padding-block: calc(138 * var(--u)) calc(30 * var(--u)); }
-.scale__title { text-align: right; scale: 1.095 1; transform-origin: right center; }
+.scale__title { text-align: right; transform-origin: right center; }
 .scale__lead { width: min(100%, calc(890 * var(--u))); margin: calc(35 * var(--u)) 0 calc(70 * var(--u)) auto; text-align: right; }
 .scale__media { --photo-frame: min(calc(950 * var(--u)), 88svh); }
 .scale__caption { position: absolute; z-index: 2; inset: 0 auto auto 0; width: min(53%, calc(954 * var(--u))); padding: clamp(9px, 1.05vw, 20px); text-shadow: 0 1px 5px #000; pointer-events: none; }
@@ -210,14 +209,13 @@ img { display: block; max-width: 100%; height: auto; }
 .is-pinned [data-swap-out], .is-pinned [data-swap-in] { opacity: var(--swap-alpha, 1); translate: var(--swap-x, 0px) var(--swap-y, 0px); }
 .is-pinned [data-swap-in] { opacity: var(--swap-alpha, 0); }
 .numbers { overflow: clip; padding-block: calc(37 * var(--u)) calc(113 * var(--u)); background: linear-gradient(#111 70%,#060606); }
-.numbers__title { text-align: right; font-size: var(--medium); scale: 1.095 1; transform-origin: right center; }
+.numbers__title { text-align: right; font-size: var(--medium); transform-origin: right center; }
 .numbers__window { margin-top: calc(61 * var(--u)); }
 .metrics { align-items: start; gap: calc(98 * var(--u)); padding-inline: max(var(--edge), calc((100vw - 1800px) / 2)); }
 .metric { flex: none; min-width: calc(232 * var(--u)); text-transform: uppercase; }
 .metric:first-child { min-width: calc(610 * var(--u)); }
 .metric:nth-child(3) { min-width: calc(622 * var(--u)); }
 .metric dt { position: relative; color: var(--teal); font: 500 clamp(38px, 6.35vw, 122px)/1 var(--display); letter-spacing: 0; white-space: nowrap; }
-.metric:first-child { --metric-art-width: 589; }
 .metric:nth-child(2) { --metric-art-width: 183; }
 .metric:nth-child(3) { --metric-art-width: 549; }
 .metric__art { width: calc(var(--metric-art-width) * var(--u)); }
@@ -239,11 +237,11 @@ img { display: block; max-width: 100%; height: auto; }
 .venue__right figure { width: min(100%, 864px); }
 
 .program { --program-u: var(--u); background: #111; padding-block: calc(61 * var(--u)) calc(89 * var(--u)); scroll-margin-top: min(22vh, calc(160 * var(--u))); }
-.program__title { color: #515151; text-align: right; scale: 1.095 1; transform-origin: right center; }
+.program__title { color: #515151; text-align: right; transform-origin: right center; }
 .program__track { margin-top: calc(80 * var(--program-u)); gap: calc(16 * var(--program-u)); }
 .program__card {
   flex: none; display: grid; align-content: start; min-width: 0;
-  width: calc(660 * var(--u)); min-height: calc(810 * var(--program-u));
+  width: 100%; min-height: calc(810 * var(--program-u));
   padding: calc(51 * var(--program-u)) calc(40 * var(--program-u)) calc(40 * var(--program-u));
   border-radius: calc(10 * var(--program-u));
   color: #fff; text-shadow: 0 1px 2px #0009;
@@ -264,7 +262,7 @@ img { display: block; max-width: 100%; height: auto; }
 .dress__text { margin-top: calc(55 * var(--u)); font-size: clamp(21px, 3.13vw, 60px); width: min(100%, 1650px); }
 
 .forwhom { overflow: clip; padding-block: calc(120 * var(--u)) calc(63 * var(--u)); background: #111; }
-.forwhom__title { text-align: right; font-size: var(--medium); scale: 1.095 1; transform-origin: right center; }
+.forwhom__title { text-align: right; font-size: var(--medium); transform-origin: right center; }
 .forwhom__lead { margin: calc(39 * var(--u)) 0 0 auto; text-align: right; width: min(100%, calc(870 * var(--u))); }
 .forwhom__stage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; align-items: start; min-height: calc(940 * var(--u)); margin-top: calc(-32 * var(--u)); }
 .forwhom__stage > * { grid-row: 1; }
@@ -281,17 +279,17 @@ img { display: block; max-width: 100%; height: auto; }
 .plan__background { inset: 0 auto 0 50%; width: min(100%, 1920px); height: 100%; translate: -50% 0; opacity: .46; }
 .plan__inner { padding-block: calc(110 * var(--u)) calc(96 * var(--u)); }
 .plan__title { position: relative; z-index: 1; display: grid; font-size: clamp(29px, 5.73vw, 110px); line-height: 1.1; color: #f2f2f2; }
-.plan__title-line { display: block; width: fit-content; white-space: nowrap; scale: 1.095 1; }
+.plan__title-line { display: block; width: fit-content; white-space: nowrap; }
 .plan__title-line--top { margin-inline-start: auto; transform-origin: right center; }
 .plan__title-line--bottom { transform-origin: left center; }
 .plan__body { display: grid; grid-template-columns: minmax(0, 1004fr) minmax(0, 421fr) minmax(0, 375fr); min-height: calc(656 * var(--u)); margin-top: calc(82 * var(--u)); align-items: start; }
 .plan__texts { grid-area: 1 / 1; z-index: 1; display: grid; gap: calc(13 * var(--u)); }
-.plan__copy { font: 500 clamp(17px, 1.875vw, 36px)/1.1 var(--display); letter-spacing: 0; -webkit-text-stroke: .04em; paint-order: stroke fill; scale: 1.095 1; transform-origin: left center; }
-.plan__copy--lead { width: min(100%, calc(785 * var(--u))); color: #fff; text-transform: none; }
-.plan__copy--accent { width: min(100%, calc(860 * var(--u))); text-transform: uppercase; }
+.plan__copy { font: 500 clamp(17px, 1.875vw, 36px)/1.1 var(--display); letter-spacing: 0; transform-origin: left center; }
+.plan__copy--lead { width: min(100%, calc(860 * var(--u))); color: #fff; text-transform: none; }
+.plan__copy--accent { width: min(100%, calc(942 * var(--u))); text-transform: uppercase; }
 .plan__quote-box { display: grid; width: min(100%, calc(1252 * var(--u))); margin-inline-start: auto; }
-.plan__quote-lead { width: fit-content; max-width: 100%; font-size: clamp(19px, 2.083vw, 40px); line-height: 1.1; text-align: left; scale: 1.095 1; transform-origin: left center; }
-.plan__quote { justify-self: end; margin-top: calc(23 * var(--u)); font-size: clamp(26px, 3.333vw, 64px); line-height: 1.1; text-align: right; scale: 1.095 1; transform-origin: right center; }
+.plan__quote-lead { width: fit-content; max-width: 100%; font-size: clamp(19px, 2.083vw, 40px); line-height: 1.1; text-align: left; transform-origin: left center; }
+.plan__quote { justify-self: end; margin-top: calc(23 * var(--u)); font-size: clamp(26px, 3.333vw, 64px); line-height: 1.1; text-align: right; transform-origin: right center; }
 .plan__quote-box .cta { --button-width: min(100%, calc(590 * var(--u))); justify-self: end; margin-top: calc(52 * var(--u)); color: #2b2b2b; background: var(--teal); }
 .plan__photo img { width: 100%; }
 .plan__photo--group { z-index: 1; grid-area: 1 / 2; width: calc(460 * var(--u)); margin: calc(4 * var(--u)) 0 0 calc(-39 * var(--u)); }
@@ -310,59 +308,74 @@ img { display: block; max-width: 100%; height: auto; }
 .see__actions { text-align: right; margin-top: calc(28 * var(--u)); }
 .see__actions .cta { --button-width: 572px; }
 
+.tickets, .finale { --ticket-seam-color: #0d0d0d; }
 .tickets {
   position: relative; isolation: isolate; overflow-x: clip; scroll-margin-top: calc(120 * var(--u));
   background:
-    linear-gradient(180deg,
-      #000 0%, #080808f5 6%, #0c0c0cc9 16%, #0c0c0c99 22%, #0d0d0d63 29%,
-      #0e0e0e20 37%, transparent 46%, #11111122 59%, #11111160 73%,
-      #111111b0 85%, #111111ef 95%, #111 100%),
-    linear-gradient(90deg, #5b5c5e 0%, #565759 17%, #414548 50%, #505153 100%);
+    linear-gradient(to top, var(--ticket-seam-color), #0d0d0def 9%, #0d0d0d74 52%, transparent)
+      bottom / 100% clamp(240px, calc(950 * var(--u)), 950px) no-repeat,
+    linear-gradient(#000, transparent) top / 100% clamp(420px, calc(1532 * var(--u)), 1532px) no-repeat,
+    var(--ticket-seam-color) url("img/landing/bg-ticket.webp") center / 100% 100% no-repeat;
 }
-.tickets__inner { display: grid; justify-items: center; padding-bottom: calc(73 * var(--u)); }
+.tickets__inner { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding-bottom: calc(73 * var(--u)); }
 .tickets__title {
   width: max-content; position: relative; margin-top: calc(-115 * var(--u)); text-align: center;
-  font-size: clamp(31px, 10.42vw, 200px); scale: 1.095 1; white-space: nowrap;
+  font-size: clamp(31px, 10.42vw, 200px); white-space: nowrap;
   translate: 0 var(--ticket-drop, 0px);
   color: #fff; color: transparent;
   background: linear-gradient(#060606 var(--ticket-seam, 53%), #fff var(--ticket-seam, 53%));
   background-clip: text;
-  /* обводка здесь ломает заливку градиентом — заголовок остаётся без неё */
-  -webkit-text-stroke: none;
 }
 .tickets__lead { font-size: clamp(24px, 3.65vw, 70px); text-align: center; margin-top: max(calc(132 * var(--u)), calc(115 * var(--u) + 12px)); max-width: 1760px; }
 .tickets__lead span { color: #b7b7b7; }
-.ticket-stage {
-  display: grid; width: 100%; align-items: center;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(20px, 2vw, 38px);
-  margin-block: calc(54 * var(--u));
+.ticket-scroll {
+  width: 100%; margin-top: calc(54 * var(--u));
+  --ticket-runway: clamp(440px, 85svh, 900px);
 }
-.ticket-stage.is-animated { grid-template-columns: minmax(0, 1fr); }
-.ticket { width: 100%; perspective: 1300px; }
-.ticket-stage.is-animated .ticket {
-  grid-area: 1 / 1; justify-self: center; width: min(82.5%, 1485px);
+.ticket-scroll.is-animated { min-height: calc(var(--ticket-frame-height, 0px) + var(--ticket-runway)); }
+.ticket-scroll.is-animated .ticket-frame {
+  position: sticky; top: max(16px, calc((100svh - var(--ticket-frame-height, 0px)) / 2));
+}
+.ticket-frame {
+  display: grid; justify-items: center; gap: clamp(18px, 2.8vw, 54px);
+}
+.ticket-stage {
+  display: grid; width: 100%; place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 2vw, 38px);
+}
+.ticket { width: min(82.5%, 1485px, calc(72svh * 1600 / 897)); perspective: 1300px; }
+.ticket-scroll.is-animated .ticket {
+  grid-area: 1 / 1;
   translate: var(--ticket-shift, 0px) 0;
 }
 .ticket__inner { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .28s var(--ease); }
 .ticket-benefits {
-  list-style: disc; padding-inline-start: 1.05em;
+  width: min(100%, 950px); list-style: disc; padding-inline-start: 1.05em;
   font: 500 clamp(15px, 1.6667vw, 32px)/1.24 var(--display);
-  letter-spacing: 0;
+  letter-spacing: 0; text-shadow: 0 1px 3px #000b;
 }
 .ticket-benefits li + li { margin-top: .32em; }
-.ticket-stage.is-animated .ticket-benefits { grid-area: 1 / 1; width: 55%; opacity: var(--benefits-opacity, 0); }
-.ticket .visual { position: static; height: auto; }
-.ticket__cta .cta { --button-width: 570px; }
-.ticket__cta { width: min(100%, 570px); text-align: center; }
+.ticket-scroll.is-animated .ticket-benefits { grid-area: 1 / 1; justify-self: start; width: 55%; }
+.ticket__cta .cta { --button-width: 100%; }
+.ticket__cta { width: min(100%, clamp(280px, 29.7vw, 570px)); text-align: center; }
 .ticket-note { margin-top: 13px; font-size: 16px; text-align: center; }
 
-.finale { display: grid; align-items: end; aspect-ratio: 2178 / 2802; background: #050505; }
-.finale .visual { opacity: .8; }
-.finale::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#050505,transparent 11%,transparent 62%,#050505 100%); }
+.finale {
+  display: grid; align-items: end; aspect-ratio: 1921 / 2426; background: #050505;
+  /* Cover the fractionally rasterized edge of the ticket background. */
+  margin-top: -2px;
+}
+.finale::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(var(--ticket-seam-color), #0d0d0de6 20%, #0d0d0d66 64%, transparent)
+      top / 100% clamp(78px, calc(220 * var(--u)), 220px) no-repeat,
+    linear-gradient(to top, #060606, #050505 21.9%, transparent 50%);
+}
 .finale__inner { padding-block: calc(545 * var(--u)) calc(157 * var(--u)); }
 .finale__title { font-size: clamp(27px, 7.05vw, 135px); }
-.finale__title span { display: block; width: fit-content; scale: 1.095 1; transform-origin: left center; }
+.finale__title span { display: block; width: fit-content; transform-origin: left center; }
 .finale__title .muted { color: #b1b8bf; }
 .finale__sign { font-size: clamp(25px, 5.73vw, 110px); margin-top: calc(153 * var(--u)); }
 
@@ -396,13 +409,13 @@ img { display: block; max-width: 100%; height: auto; }
   .hero__inner { min-height: 0; padding-top: calc(190 * var(--u)); }
   .hero__title { row-gap: 0; line-height: 1.2; }
   .hero__title span:first-child { margin-inline-start: calc(-7 * var(--u)); }
-  .hero__detail { padding-left: calc(31 * var(--u)); margin-top: calc(43 * var(--u)); }
-  .hero__lead { line-height: 1.2; scale: 1.09 1; transform-origin: left center; }
+  .hero__detail { width: min(100%, max(345px, calc(598 * var(--u)))); padding-left: calc(31 * var(--u)); margin-top: calc(43 * var(--u)); }
+  .hero__lead { line-height: 1.2; transform-origin: left center; }
 
   .meet__inner { grid-template-rows: calc(133 * var(--u)) auto auto; align-content: start; }
-  .meet__lead { line-height: 1.1; scale: 1.12 1; transform-origin: left center; }
+  .meet__lead { line-height: 1.1; transform-origin: left center; }
   .meet__title { line-height: 1.1; margin-inline-end: calc(22 * var(--u)); }
-  .meet__aside { max-width: calc(1091 * var(--u)); line-height: 1.2; scale: 1.10 1; transform-origin: right center; }
+  .meet__aside { max-width: calc(1091 * var(--u)); line-height: 1.2; transform-origin: right center; }
   .hall__inner { padding-top: calc(75 * var(--u)); }
   .hall__title { padding-left: calc(87 * var(--u)); }
   .hall__title span { display: inline-block; margin-inline-start: calc(12 * var(--u)); }
@@ -418,7 +431,6 @@ img { display: block; max-width: 100%; height: auto; }
   .scale__title, .numbers__title, .numbers__note { line-height: 1.1; }
   .scale__lead { width: min(100%, calc(892 * var(--u))); margin-block: calc(36 * var(--u)) calc(106 * var(--u)); line-height: 1; }
   .scale__caption { box-sizing: content-box; max-width: calc(100% - 40 * var(--u)); line-height: 1.2; }
-  .scale__caption span, .numbers__note, .dress__text, .see__lead, .finale__sign { scale: 1.08 1; transform-origin: left center; }
   .metrics {
     align-items: end; gap: calc(131 * var(--u));
     padding-inline: max(calc(76.5 * var(--u)), calc((100% - 1767px) / 2)) var(--edge);
@@ -434,7 +446,10 @@ img { display: block; max-width: 100%; height: auto; }
   .metric dt:has(.metric__art) { align-self: stretch; padding-top: calc(38 * var(--u)); }
   .metric dd { margin: 0; color: #cbcbcb; font-size: calc(48 * var(--u)); line-height: 1.2; white-space: nowrap; }
   .metric__plus { top: 0; left: calc(563 * var(--u)); }
-  .metric:first-child .metric__plus { top: var(--u); left: calc(101 * var(--u)); }
+  .metric:first-child .metric__plus {
+    top: calc(-10 * var(--u)); left: calc(101 * var(--u));
+    font-size: calc(66 * var(--u)); line-height: .75;
+  }
   .numbers__note { margin-inline-start: calc(-14 * var(--u)); }
 
   .venue__labels { padding-bottom: calc(75 * var(--u)); }
@@ -445,8 +460,8 @@ img { display: block; max-width: 100%; height: auto; }
   .program { --program-u: min(var(--u), max(.43px, (100svh - 36px) / 1044)); }
   .program__title { font-size: calc(140 * var(--program-u)); }
   .program .scroll-window { width: min(calc(100% - 2 * var(--edge)), 2012px); margin-inline: auto; }
-  .program .is-program-swap .program__track { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .program .is-program-swap .program__card { grid-row: 1; width: 100%; }
+  .program__track { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .program .is-program-swap .program__card { grid-row: 1; }
   .program .is-program-swap .program__card:nth-child(3n + 1) { grid-column: 1; }
   .program .is-program-swap .program__card:nth-child(3n + 2) { grid-column: 2; }
   .program .is-program-swap .program__card:nth-child(3n) { grid-column: 3; }
@@ -472,17 +487,16 @@ img { display: block; max-width: 100%; height: auto; }
   .see__lead { margin-top: calc(46 * var(--u)); line-height: 1.2; }
   .see__row { margin-top: calc(132 * var(--u)); }
   .see__greeting { margin-inline-start: calc(22 * var(--u)); }
-  .see__date { scale: 1.12 1; transform-origin: right center; }
   .see__soon { margin-top: calc(30 * var(--u)); }
 
   .tickets__title { margin-top: calc(-106 * var(--u)); line-height: 1.1; }
-  .tickets__lead { margin-inline-end: calc(34 * var(--u)); line-height: 1.1; scale: 1.09 1; }
+  .tickets__lead { margin-inline-end: calc(34 * var(--u)); line-height: 1.1; }
   .finale { grid-template-columns: minmax(0, 1fr); align-items: center; }
   .finale__inner { padding-block: 0; }
   .finale__title, .finale__sign { margin-inline-start: calc(-17 * var(--u)); }
   .finale__title { font-size: min(7.292vw, 140px); line-height: 1.1; }
   .finale__title span { white-space: nowrap; }
-  .finale__title span:nth-child(3) { scale: .94 1; }
+  .finale__title span:nth-child(3) { scale: .87 1; }
   .finale__sign { margin-top: calc(181 * var(--u)); line-height: 1.1; }
 }
 
@@ -497,11 +511,9 @@ img { display: block; max-width: 100%; height: auto; }
   .nav-links a { font-size: clamp(12px, 3.2vw, 21px); overflow-wrap: anywhere; }
   .hero { display: grid; min-height: calc(736 * var(--m)); }
   .hero .visual img { object-position: 63% center; }
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0002, transparent 38%, #07070770); pointer-events: none; }
   .hero__inner { align-content: start; padding-block: calc(356 * var(--m)) 34px; }
   .hero__title { row-gap: calc(4 * var(--m)); font-size: clamp(34px, 10.26vw, 48px); line-height: 1.15; }
   .hero__title span, .meet__title, .hall__title, .scale__title, .numbers__title, .forwhom__title, .tickets__title, .finale__title span, .program__title, .program__card h3 { scale: none; }
-  .hero__title span { scale: 1.02 1; }
   .hero__detail { grid-column: 1/-1; width: min(100%, 468px); padding: 0; margin-top: calc(14 * var(--m)); }
   .hero__lead { font-size: clamp(12px, 3.08vw, 15px); line-height: 1.16; }
   .hero__detail .cta { --button-width: 218px; margin-top: 13px; padding-inline: 8px; }
@@ -552,7 +564,7 @@ img { display: block; max-width: 100%; height: auto; }
   .scale__profile { width: min(31%, calc(.32 * var(--photo-frame))); left: 3%; }
   .scale__party { width: min(41%, calc(.38 * var(--photo-frame))); right: 1%; }
   .numbers { padding-block: calc(29 * var(--m)) calc(42 * var(--m)); background: linear-gradient(#000,#252525); }
-  .numbers__title { font-size: clamp(26px, 8.2vw, 38px); }
+  .numbers__title { font-size: clamp(21px, 7.4vw, 36px); line-height: 1.2; white-space: nowrap; }
   .numbers__window { margin-top: calc(33 * var(--m)); }
   .metrics { gap: calc(44 * var(--m)); padding-inline: var(--edge); }
   .metric, .metric:first-child, .metric:nth-child(3) { min-width: auto; }
@@ -561,9 +573,8 @@ img { display: block; max-width: 100%; height: auto; }
   .metric dt:has(.metric__art) { display: flex; align-items: center; min-height: 1em; }
   .metric:nth-child(3) dt { padding-inline-end: calc(19 * var(--m)); }
   .metric__art { width: calc(var(--metric-art-width) * .36 * var(--m)); }
-  .metric:first-child .metric__art { width: calc(224 * var(--m)); }
   .metric__plus { top: 0; left: calc(197 * var(--m)); width: calc(18 * var(--m)); }
-  .metric:first-child .metric__plus { left: calc(44 * var(--m)); }
+  .metric:first-child .metric__plus { left: calc(44 * var(--m)); font-size: calc(26 * var(--m)); }
   .metric dd { font-size: clamp(19px, 6.15vw, 28px); }
   .numbers__note { margin-top: calc(33 * var(--m)); font-size: clamp(21px, 6.15vw, 29px); }
   .mobile-break { display: initial; }
@@ -574,10 +585,10 @@ img { display: block; max-width: 100%; height: auto; }
   .venue__labels { padding-block: 45px 0; }
   .venue__title {
     width: max-content; text-align: left; font-size: clamp(21px, 7.18vw, 34px); white-space: nowrap;
-    scale: .88 1; transform-origin: left center;
+    scale: .84 1; transform-origin: left center;
   }
   .venue__sub { margin-top: 6px; font-size: clamp(18px, 6.15vw, 29px); }
-  .venue__story { display: block; width: max-content; margin-top: 14px; color: var(--teal); font-size: clamp(22px, 6.65vw, 33px); scale: .96 1; transform-origin: left center; }
+  .venue__story { display: block; width: max-content; margin-top: 14px; color: var(--teal); font-size: clamp(22px, 6.65vw, 33px); scale: .9 1; transform-origin: left center; }
   .venue__body { display: block; padding-block: calc(46 * var(--m)) calc(65 * var(--m)); }
   .venue__collage { width: 100%; grid-template-columns: repeat(2, 60%); margin-left: -18%; }
   .venue__collage > :first-child { width: 100%; margin: calc(100 * var(--m)) 0 0; }
@@ -585,25 +596,29 @@ img { display: block; max-width: 100%; height: auto; }
   .venue__right > div { max-width: calc(327 * var(--m)); }
   .venue__right figure { width: 100%; }
   .program { padding-block: 0 calc(64 * var(--m)); scroll-margin-top: calc(60 * var(--m)); }
-  .program__title { text-align: center; font-size: clamp(33px, 10.77vw, 50px); }
-  .program .scroll-window { overflow: clip; }
-  .program__track { display: grid; width: 100%; gap: calc(18 * var(--m)); margin-top: calc(33 * var(--m)); padding-inline: var(--edge); }
-  .program__card {
-    width: min(100%, calc(334 * var(--m))); min-height: 0;
-    padding: calc(24 * var(--m)); border-radius: calc(7 * var(--m));
+  .program__title {
+    font-size: calc(38 * var(--m)); line-height: 1.1; text-align: left;
+    color: transparent; background: var(--silver); background-clip: text;
   }
-  .program__card:nth-child(even) { justify-self: end; }
-  .program__number { font-size: clamp(36px, 12.3vw, 56px); }
-  .program__card h3 { margin-top: calc(14 * var(--m)); font-size: clamp(18px, 5.13vw, 24px); }
-  .program__copy { max-width: none; margin-top: calc(13 * var(--m)); font-size: clamp(14px, 3.85vw, 17px); line-height: 1.2; }
+  .program .scroll-window { overflow: clip; }
+  .program__track { display: grid; width: 100%; gap: calc(18 * var(--m)); margin-top: calc(16 * var(--m)); padding-inline: var(--edge); }
+  .program__card {
+    min-height: calc(463 * var(--m));
+    padding: calc(40 * var(--m)) calc(16 * var(--m)); border-radius: calc(10 * var(--m));
+  }
+  .program__number { font-size: calc(70 * var(--m)); }
+  .program__card h3 { margin-top: calc(6 * var(--m)); font-size: calc(24 * var(--m)); }
+  .program__copy { max-width: calc(260 * var(--m)); margin-top: calc(38 * var(--m)); font-size: clamp(14px, 4.1vw, 18px); line-height: 1; }
   .dress { min-height: 0; }
   .dress .visual { height: calc(786 * var(--m)); }
   .dress .visual img { object-position: center bottom; }
   .dress::after { inset: 0; background: linear-gradient(#0009 0%, transparent 15%, transparent 51%, #0a0a0a 70%) 0 0 / 100% 100% no-repeat, linear-gradient(134.42deg, rgba(17, 17, 17, .9) 4.76%, rgba(0, 0, 0, 0) 35.44%, rgba(0, 0, 0, .9) 83.37%) 0 0 / 100% 100% no-repeat; }
   .dress__inner { padding-block: calc(393 * var(--m)) calc(49 * var(--m)); }
   .dress__title { font-size: clamp(32px, 9.74vw, 45px); }
-  .dress__kicker { margin-top: 24px; font-size: clamp(19px, 5.38vw, 27px); }
-  .dress__code { margin-top: calc(54 * var(--m)); font-size: clamp(28px, 8.72vw, 42px); }
+  .dress__kicker { width: min(100%, calc(327 * var(--m))); margin-top: 24px; font-size: calc(24 * var(--m)); line-height: 1.1; }
+  .dress__code { margin-top: calc(54 * var(--m)); font-size: calc(38 * var(--m)); line-height: .79; }
+  .dress__code-label { display: block; width: min(100%, calc(345 * var(--m))); margin-inline-start: auto; line-height: .71; }
+  .dress__code-style { display: block; width: min(100%, calc(287 * var(--m))); margin-top: calc(45 * var(--m)); text-align: left; }
   .dress__silver { width: min(86%, calc(289 * var(--m))); margin-top: calc(40 * var(--m)); }
   .dress__text { width: min(100%, calc(327 * var(--m))); margin: calc(48 * var(--m)) auto 0; font-size: clamp(21px, 6.15vw, 29px); }
   .forwhom { padding-block: calc(35 * var(--m)) calc(55 * var(--m)); background: #0a0a0a; }
@@ -619,7 +634,7 @@ img { display: block; max-width: 100%; height: auto; }
   .forwhom__notes { grid-column: 1/10; grid-row: 3; margin-top: 18px; }
   .plan__background img { object-position: 34% center; }
   .plan__inner { padding-block: calc(32 * var(--m)) calc(48 * var(--m)); }
-  .plan__title { font-size: clamp(21px, 6.7vw, 28px); }
+  .plan__title { font-size: calc(28 * var(--m)); }
   .plan__title-line { scale: none; white-space: normal; }
   .plan__title-line--top { text-align: right; }
   .plan__body { grid-template-columns: minmax(0, 1fr); min-height: 0; margin-top: calc(16 * var(--m)); }
@@ -642,24 +657,26 @@ img { display: block; max-width: 100%; height: auto; }
   .see__soon { margin-top: 17px; max-width: 92%; }
   .see__actions { margin-top: 17px; }
   .see__actions .cta { width: min(100%, 290px); }
-  .tickets { background: linear-gradient(160deg, #0e0e0e 9%, #242525 34%, #858689 72%, #0d0d0d 98%); }
   .tickets__inner { padding-bottom: calc(55 * var(--m)); }
   .tickets__title { margin-top: -.5em; font-size: clamp(29px, 9.23vw, 40px); scale: none; color: #fff; background: none; }
   .tickets__lead { margin-top: calc(42 * var(--m)); font-size: clamp(21px, 6.15vw, 27px); line-height: 1.1; }
   .tickets__lead span { color: inherit; }
-  .ticket-stage { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: calc(38 * var(--m)); margin-block: calc(34 * var(--m)) calc(14 * var(--m)); }
+  .ticket-scroll { margin-top: calc(34 * var(--m)); }
+  .ticket-frame, .ticket-stage { gap: calc(38 * var(--m)); }
+  .ticket { width: 100%; }
   .ticket-benefits {
-    grid-row: 1; display: grid; justify-items: center; gap: calc(17 * var(--m)); width: min(100%, calc(321 * var(--m)));
-    padding: 0; list-style: none; text-align: center; font-size: clamp(12px, 3.08vw, 15px); line-height: 1.14;
-    -webkit-text-stroke-width: .075em;
+    display: grid; justify-items: center; gap: calc(17 * var(--m)); width: min(100%, calc(321 * var(--m)));
+    padding: 0; list-style: none; text-align: center; font-size: clamp(12px, 3.08vw, 15px); font-weight: 700; line-height: 1.14;
   }
   .ticket-benefits li { max-width: calc(292 * var(--m)); }
   .ticket-benefits li + li { margin-top: 0; }
-  .ticket__cta .cta { width: 100%; background: var(--teal); }
+  .ticket__cta { width: 100%; }
+  .ticket__cta .cta { background: var(--teal); }
   .finale { min-height: 480px; }
   .finale .visual img { object-fit: contain; object-position: center top; }
   .finale__inner { padding-block: clamp(210px, 56vw, 400px) 52px; }
-  .finale__sign { margin-top: 29px; }
+  .finale__title { font-size: clamp(23px, 6.8vw, 32px); }
+  .finale__sign { margin-top: 29px; font-size: clamp(18px, 5.95vw, 25px); }
   .footer__inner { padding-block: 32px 26px; gap: 22px; }
   .footer__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-block: 0; }
   .footer__nav > :last-child { justify-self: start; }
@@ -730,7 +747,7 @@ img { display: block; max-width: 100%; height: auto; }
   </section>
 
   <section class="meet layered" id="meet">
-    <div class="visual stars" aria-hidden="true" data-parallax></div>
+    <div class="visual stars" aria-hidden="true"></div>
     <div class="meet__inner wrap">
       <p class="meet__lead small-display" data-reveal="right">Мы знаем, сколько труда стоит<br class="desktop-break"> за вашими достижениями.<br class="desktop-break"> Поэтому <span class="accent">19 марта</span> никаких<br class="desktop-break"> заданий и дедлайнов.</p>
       <h2 class="meet__title display" data-reveal="left">Пора<br>увидеться</h2>
@@ -809,7 +826,7 @@ img { display: block; max-width: 100%; height: auto; }
         <div class="numbers__window scroll-window" tabindex="0" aria-label="Показатели первого сезона">
           <dl class="metrics scroll-track">
             <div class="metric" data-reveal data-lag="0" data-stagger="60">
-              <dt><span class="vh">8+ млн</span><img class="metric__art" src="img/landing/metric-reach.svg" width="589" height="89" alt=""><img class="metric__plus" src="img/landing/metric-plus.svg" width="46" height="40" alt=""></dt>
+              <dt>8<sup class="metric__plus">+</sup> млн</dt>
               <dd>Охват проекта</dd>
             </div>
             <div class="metric" data-reveal data-lag="1" data-stagger="60">
@@ -910,7 +927,7 @@ img { display: block; max-width: 100%; height: auto; }
     <div class="dress__inner wrap">
       <h2 class="dress__title display" data-reveal="right">В чем<br>приходить</h2>
       <p class="dress__kicker display" data-reveal="right">Сегодня блистаем.<br>В буквальном смысле.</p>
-      <p class="dress__code display" data-reveal="left"><span class="silver">Дресс-код вечера —<br>Metallic</span> <span class="accent">Glam</span></p>
+      <p class="dress__code display" data-reveal="left"><span class="dress__code-label silver">Дресс-код вечера —</span><br class="desktop-break"> <span class="dress__code-style"><span class="silver">Metallic</span> <span class="accent">Glam</span></span></p>
       <p class="dress__silver" data-reveal>Серебро, хром, пайетки, металлизированные ткани, массивные украшения<br class="desktop-break"> и зеркальные аксессуары. Можно собрать образ целиком<br class="desktop-break"> в металлике или добавить сияющие детали к любимому черному наряду.</p>
       <p class="dress__text display" data-reveal="right">Достаем из гардероба все то,<br class="desktop-break"> для чего обычно не находится<br class="desktop-break"> подходящего повода. Вот он.</p>
     </div>
@@ -980,31 +997,35 @@ img { display: block; max-width: 100%; height: auto; }
     <div class="tickets__inner wrap">
       <h2 class="tickets__title display">Вы с нами?</h2>
       <p class="tickets__lead display" data-reveal>Один вечер, ради которого<br class="desktop-break"> <span>стоит освободить<br class="desktop-break"> календарь,</span> запланировать<br class="desktop-break"> поездку и собрать красивый<br class="desktop-break"> образ.</p>
-      <div class="ticket-stage">
-        <ul class="ticket-benefits" aria-label="Что входит в билет">
-          <li data-reveal="left" data-lag="0" data-stagger="30">Иммерсивная история проекта в масштабе целого зала</li>
-          <li data-reveal="left" data-lag="1" data-stagger="30">Церемония награждения — аплодируем своим</li>
-          <li data-reveal="left" data-lag="2" data-stagger="30">Планы BRONSUN, о которых вы узнаете первыми</li>
-          <li data-reveal="left" data-lag="3" data-stagger="30">Серебряная дорожка и глиттер-бар — добавляем блеска</li>
-          <li data-reveal="left" data-lag="4" data-stagger="30">Фотографы и видеографы — ловим ваши лучшие моменты</li>
-          <li data-reveal="left" data-lag="5" data-stagger="30">Музыка, танцы и разговоры без оглядки на время</li>
-          <li data-reveal="left" data-lag="6" data-stagger="30">И кое-что ещё, о чём пока помолчим</li>
-        </ul>
-        <figure class="ticket" data-ticket>
-          <div class="ticket__inner">
-            <picture><source media="(max-width: 767px)" srcset="img/landing/ticket-small.webp"><img src="img/landing/ticket.webp" width="1600" height="897" alt="Билет на выпускной BRONSUN. 10 000 ₽ за гостя. 19 марта 2027 года, Москва." loading="lazy" decoding="async"></picture>
+      <div class="ticket-scroll">
+        <div class="ticket-frame">
+          <div class="ticket-stage">
+            <figure class="ticket" data-ticket>
+              <div class="ticket__inner">
+                <picture><source media="(max-width: 767px)" srcset="img/landing/ticket-small.webp"><img src="img/landing/ticket.webp" width="1600" height="897" alt="Билет на выпускной BRONSUN. 10 000 ₽ за гостя. 19 марта 2027 года, Москва." loading="lazy" decoding="async"></picture>
+              </div>
+            </figure>
+            <ul class="ticket-benefits" aria-label="Что входит в билет">
+              <li data-reveal="left" data-lag="0" data-stagger="30">Иммерсивная история проекта в масштабе целого зала</li>
+              <li data-reveal="left" data-lag="1" data-stagger="30">Церемония награждения — аплодируем своим</li>
+              <li data-reveal="left" data-lag="2" data-stagger="30">Планы BRONSUN, о которых вы узнаете первыми</li>
+              <li data-reveal="left" data-lag="3" data-stagger="30">Серебряная дорожка и глиттер-бар — добавляем блеска</li>
+              <li data-reveal="left" data-lag="4" data-stagger="30">Фотографы и видеографы — ловим ваши лучшие моменты</li>
+              <li data-reveal="left" data-lag="5" data-stagger="30">Музыка, танцы и разговоры без оглядки на время</li>
+              <li data-reveal="left" data-lag="6" data-stagger="30">И кое-что ещё, о чём пока помолчим</li>
+            </ul>
           </div>
-        </figure>
-      </div>
-      <div class="ticket__cta">
-        <button class="cta" type="button" id="join-btn">Я буду <svg class="arrow" viewBox="0 0 17 17" aria-hidden="true" focusable="false"><path d="M3 14 14 3M5.5 3H14v8.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-        <p class="ticket-note" id="ticket-note" role="status" hidden>Ссылка на оформление пока недоступна.</p>
+          <div class="ticket__cta">
+            <button class="cta" type="button" id="join-btn">Я буду <svg class="arrow" viewBox="0 0 17 17" aria-hidden="true" focusable="false"><path d="M3 14 14 3M5.5 3H14v8.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <p class="ticket-note" id="ticket-note" role="status" hidden>Ссылка на оформление пока недоступна.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="finale layered" id="finale">
-    <div class="visual" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="img/landing/mirror-portrait-small.webp"><img src="img/landing/mirror-portrait.webp" width="2178" height="2802" alt="" loading="lazy" decoding="async"></picture></div>
+    <div class="visual" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="img/landing/model-img-bottom-small.webp"><img src="img/landing/model-img-bottom.webp" width="1921" height="2426" alt="" loading="lazy" decoding="async"></picture></div>
     <div class="finale__inner wrap">
       <h2 class="finale__title display">
         <span class="muted" data-reveal="right">Таким</span>
@@ -1092,6 +1113,8 @@ img { display: block; max-width: 100%; height: auto; }
   const hero = document.querySelector('.hero');
   const ticketSection = document.querySelector('#tickets');
   const ticketHeading = ticketSection.querySelector('.tickets__title');
+  const ticketScroll = ticketSection.querySelector('.ticket-scroll');
+  const ticketFrame = ticketSection.querySelector('.ticket-frame');
   const ticketStage = ticketSection.querySelector('.ticket-stage');
   const elements = Array.from(document.querySelectorAll('main [data-reveal]'), element => ({
     element,
@@ -1135,6 +1158,8 @@ img { display: block; max-width: 100%; height: auto; }
   let frameId = 0;
   let measure = true;
   let headingDrop = 0;
+  let ticketPinTop = 0;
+  let ticketDistance = 0;
   let motionScroll = window.scrollY;
   let lastFrameTime = 0;
 
@@ -1185,12 +1210,18 @@ img { display: block; max-width: 100%; height: auto; }
     frameId = 0;
     const enabled = !reduced.matches;
     const desktop = wide.matches;
+    const vh = window.innerHeight;
     if (measure) {
       measureScenes();
-      ticketStage.classList.toggle('is-animated', enabled && desktop);
+      ticketScroll.classList.toggle('is-animated', enabled && desktop);
+      const ticketHeight = ticketFrame.offsetHeight;
+      const pinTicket = enabled && desktop && ticketHeight <= vh - 32;
+      ticketScroll.classList.toggle('is-animated', pinTicket);
+      ticketScroll.style.setProperty('--ticket-frame-height', ticketHeight + 'px');
+      ticketPinTop = pinTicket ? parseFloat(getComputedStyle(ticketFrame).top) : 0;
+      ticketDistance = pinTicket ? ticketScroll.clientHeight - ticketHeight : 0;
       measure = false;
     }
-    const vh = window.innerHeight;
     const actualScroll = window.scrollY;
     const elapsed = lastFrameTime ? Math.min(time - lastFrameTime, 50) : 16.7;
     const distance = actualScroll - motionScroll;
@@ -1202,13 +1233,21 @@ img { display: block; max-width: 100%; height: auto; }
       motionScroll += distance * (1 - Math.exp(-elapsed / (wide.matches ? 88 : 72)));
     }
     const scrollLag = actualScroll - motionScroll;
+    const ticketProgress = ticketDistance > 0
+      ? clamp((ticketPinTop - ticketScroll.getBoundingClientRect().top - scrollLag) / ticketDistance)
+      : 0;
     const poses = elements.map(item => {
       if (!enabled) return { x: 0, y: 0, opacity: 1 };
+      if (item.ticketBenefit && ticketDistance > 0) {
+        const opacity = smooth(clamp((ticketProgress - .53 - item.lag * .051) / .12));
+        return { x: (opacity - 1) * 28, y: 0, opacity };
+      }
       const box = item.element.getBoundingClientRect();
       const top = box.top - item.y + scrollLag;
       const enterRange = !desktop && item.programCard ? .14 : .28;
       const lagStep = item.stagger || Math.min(21, vh * .025);
-      const enter = smooth(clamp((vh - item.lag * lagStep - top) / (vh * enterRange)));
+      const enterAt = item.ticketBenefit ? vh * .84 : vh;
+      const enter = smooth(clamp((enterAt - item.lag * lagStep - top) / (vh * enterRange)));
       const leaveRange = item.ticketBenefit ? .07 : .17;
       const leave = smooth(clamp((top + box.height) / (vh * leaveRange)));
       const opacity = Math.min(enter, leave);
@@ -1234,11 +1273,7 @@ img { display: block; max-width: 100%; height: auto; }
     const dropProgress = smooth(clamp((vh * .91 - ticketTop - scrollLag) / (vh * .48)));
     const headingSeam = titleBox.height * (1.04 - 1.08 * dropProgress);
     headingDrop = enabled ? seam - headingSeam : 0;
-    const stageTop = ticketStage.getBoundingClientRect().top + scrollLag;
-    const ticketProgress = enabled && desktop ? smooth(clamp((vh * .7 - stageTop) / (vh * .54))) : 0;
-    // At 1920px the exported ticket ends 993.5px right of its centered position.
-    const ticketShift = ticketProgress * Math.min(window.innerWidth, 1920) * (993.5 / 1920);
-    const benefitsOpacity = smooth(clamp((ticketProgress - .38) / .48));
+    const ticketShift = smooth(clamp((ticketProgress - .20) / .33)) * ticketStage.clientWidth * .51;
 
     elements.forEach((item, index) => {
       const {x, y, opacity} = poses[index];
@@ -1290,10 +1325,10 @@ img { display: block; max-width: 100%; height: auto; }
       ticketHeading.style.setProperty('--ticket-drop', headingDrop.toFixed(2) + 'px');
       ticketHeading.style.setProperty('--ticket-seam', headingSeam.toFixed(2) + 'px');
       ticketStage.style.setProperty('--ticket-shift', ticketShift.toFixed(2) + 'px');
-      ticketStage.style.setProperty('--benefits-opacity', benefitsOpacity.toFixed(3));
     } else {
       ticketHeading.style.removeProperty('--ticket-drop');
       ticketHeading.style.removeProperty('--ticket-seam');
+      ticketStage.style.removeProperty('--ticket-shift');
     }
     if (Math.abs(scrollLag) >= .7) schedule();
   };
@@ -1313,6 +1348,7 @@ img { display: block; max-width: 100%; height: auto; }
   if (document.fonts) document.fonts.ready.then(remeasure);
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(remeasure);
+    observer.observe(ticketFrame);
     for (const item of scenes) {
       observer.observe(item.frame);
       if (item.track) observer.observe(item.track);
