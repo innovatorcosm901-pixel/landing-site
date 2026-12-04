@@ -42,6 +42,7 @@ img { display: block; max-width: 100%; height: auto; }
 .wrap { width: min(100%, 1920px); margin-inline: auto; padding-inline: var(--edge); }
 .display { font: 500 var(--large)/1.08 var(--display); letter-spacing: 0; text-transform: uppercase; }
 .small-display { font: 500 clamp(17px, 1.67vw, 32px)/1.13 var(--display); letter-spacing: 0; }
+.no-wrap { white-space: nowrap; }
 .accent { color: var(--teal); }
 .silver { color: #c9cdd5; color: transparent; background: var(--silver); background-clip: text; }
 .visual { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
@@ -415,7 +416,7 @@ img { display: block; max-width: 100%; height: auto; }
   .meet__inner { grid-template-rows: calc(133 * var(--u)) auto auto; align-content: start; }
   .meet__lead { line-height: 1.1; transform-origin: left center; }
   .meet__title { line-height: 1.1; margin-inline-end: calc(22 * var(--u)); }
-  .meet__aside { max-width: calc(1091 * var(--u)); line-height: 1.2; transform-origin: right center; }
+  .meet__aside { grid-column: 3/-1; max-width: max(582px, calc(1092 * var(--u))); line-height: 1.2; transform-origin: right center; }
   .hall__inner { padding-top: calc(75 * var(--u)); }
   .hall__title { padding-left: calc(87 * var(--u)); }
   .hall__title span { display: inline-block; margin-inline-start: calc(12 * var(--u)); }
@@ -751,7 +752,7 @@ img { display: block; max-width: 100%; height: auto; }
     <div class="meet__inner wrap">
       <p class="meet__lead small-display" data-reveal="right">Мы знаем, сколько труда стоит<br class="desktop-break"> за вашими достижениями.<br class="desktop-break"> Поэтому <span class="accent">19 марта</span> никаких<br class="desktop-break"> заданий и дедлайнов.</p>
       <h2 class="meet__title display" data-reveal="left">Пора<br>увидеться</h2>
-      <p class="meet__aside small-display" data-reveal>Красиво нарядиться, обнять тех, кого<br class="desktop-break"> до этого видели только на экране, и наконец-то<br class="desktop-break"> отпраздновать всё, что у нас получилось.</p>
+      <p class="meet__aside small-display" data-reveal>Красиво нарядиться, обнять тех, кого<br class="desktop-break"> до этого видели только на экране, и <span class="no-wrap">наконец-то</span><br class="desktop-break"> отпраздновать все, что у нас получилось.</p>
     </div>
     <figure class="meet__shot" data-reveal="left"><img src="img/landing/welcome-card.webp" width="950" height="731" alt="Гости первого выпускного за столом" loading="lazy" decoding="async"></figure>
   </section>
@@ -795,7 +796,7 @@ img { display: block; max-width: 100%; height: auto; }
     <div class="visual stars" aria-hidden="true" data-parallax></div>
     <div class="scale__inner wrap">
       <h2 class="scale__title display silver" data-reveal="left">А теперь<br>представьте<br>масштаб</h2>
-      <p class="scale__lead" data-reveal>Когда вокруг вас участники одной команды, сложно представить,<br class="desktop-break"> сколько мастеров в других городах и странах в этот же момент<br class="desktop-break"> готовятся к съёмкам, переснимают ролики и ждут результатов<br class="desktop-break"> очередного задания.</p>
+      <p class="scale__lead" data-reveal>Когда вокруг вас участники одной команды, сложно представить,<br class="desktop-break"> сколько мастеров в других городах и странах в этот же момент<br class="desktop-break"> готовятся к съемкам, переснимают ролики и ждут результатов<br class="desktop-break"> очередного задания.</p>
       <div class="scale__media scroll-scene" data-scroll-swap>
         <div class="scroll-frame">
           <p class="scale__caption small-display" data-reveal data-mobile-reveal="left" data-mobile-distance="52">19 марта мы покажем проект целиком. <span>Его географию, лица, работы и истории,<br class="desktop-break"> которые мы прожили за два сезона.</span></p>
@@ -888,14 +889,14 @@ img { display: block; max-width: 100%; height: auto; }
             <li class="program__card" data-swap-out=".40" data-swap-from="right" data-reveal data-lag="1" data-mobile-reveal="left" data-mobile-distance="52">
               <span class="program__number display" aria-hidden="true">02</span>
               <h3>Серебряная<br class="desktop-break"> дорожка</h3>
-              <p class="program__copy">Вы два сезона создавали красивый контент, подбирали образы для моделей и искали удачные ракурсы. В этот вечер главными героями съёмки будете вы. Фотографы, видеографы и немного светской хроники BRONSUN.</p>
+              <p class="program__copy">Вы два сезона создавали красивый контент, подбирали образы для моделей и искали удачные ракурсы. В этот вечер главными героями съемки будете вы. Фотографы, видеографы и немного светской хроники BRONSUN.</p>
             </li>
             <li class="program__card" data-swap-out=".68" data-swap-from="left" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
               <span class="program__number display" aria-hidden="true">03</span>
               <h3>Иммерсивное шоу и стена воспоминаний</h3>
               <div class="program__copy">
                 <p>Главное открытие вечера. Покажем, какой путь мы прошли вместе, сколько людей стали частью проекта и сколько всего произошло за два сезона. Рассказывать больше пока не будем. Это нужно увидеть.</p>
-                <p>Соберём на одной стене фотографии, лучшие работы, знакомые лица и любимые моменты двух сезонов. Ищите себя, находите своих и обязательно фотографируйтесь.</p>
+                <p>Соберем на одной стене фотографии, лучшие работы, знакомые лица и любимые моменты двух сезонов. Ищите себя, находите своих и обязательно фотографируйтесь.</p>
               </div>
             </li>
             <li class="program__card" data-swap-in=".12" data-swap-from="right" data-reveal data-mobile-reveal="left" data-mobile-distance="52">
@@ -913,7 +914,7 @@ img { display: block; max-width: 100%; height: auto; }
               <h3>А теперь празднуем</h3>
               <div class="program__copy">
                 <p>Официальная часть закончится, но вечер продолжится. Музыка, коктейли, танцы, фотографии и разговоры, на которые нам всегда не хватало времени в рамках проекта.</p>
-                <p>И ещё несколько сюрпризов, о которых вы узнаете на месте.</p>
+                <p>И еще несколько сюрпризов, о которых вы узнаете на месте.</p>
               </div>
             </li>
           </ul>
@@ -945,8 +946,8 @@ img { display: block; max-width: 100%; height: auto; }
         <figure class="guests__mirror" data-reveal><img src="img/landing/mirror-portrait-small.webp" width="850" height="1094" alt="" loading="lazy" decoding="async"></figure>
         <figure class="guests__silver" data-reveal="left"><img src="img/landing/guests-silver.webp" width="530" height="709" alt="" loading="lazy" decoding="async"></figure>
         <div class="forwhom__notes" data-reveal="right">
-          <p>Для тех, кто приехал из другого города, чтобы<br class="desktop-break"> наконец-то познакомиться со своей командой лично.</p>
-          <p>Для тех, кто гордится своим результатом.<br class="desktop-break"> И для тех, кому ещё предстоит осознать,<br class="desktop-break"> как далеко они продвинулись.</p>
+          <p>Для тех, кто приехал из другого города, чтобы<br class="desktop-break"> <span class="no-wrap">наконец-то</span> познакомиться со своей командой лично.</p>
+          <p>Для тех, кто гордится своим результатом.<br class="desktop-break"> И для тех, кому еще предстоит осознать,<br class="desktop-break"> как далеко они продвинулись.</p>
         </div>
       </div>
     </div>
@@ -983,7 +984,7 @@ img { display: block; max-width: 100%; height: auto; }
     <div class="see__inner wrap">
       <h2 class="see__title display silver" data-reveal="right">До встречи.</h2>
       <p class="see__kicker display" data-reveal>Только для своих</p>
-      <p class="see__lead small-display" data-reveal>В этот раз не нужно готовить задание, искать модель<br class="desktop-break"> и переживать за дедлайны. Просто приезжайте.<br class="desktop-break"> Всё остальное мы берём на себя.</p>
+      <p class="see__lead small-display" data-reveal>В этот раз не нужно готовить задание, искать модель<br class="desktop-break"> и переживать за дедлайны. Просто приезжайте.<br class="desktop-break"> Все остальное мы берем на себя.</p>
       <div class="see__row">
         <p class="see__greeting display" data-reveal="right">До встречи</p>
         <p class="see__date display accent" data-reveal="left"><time datetime="2027-03-19">19 марта.</time></p>
@@ -1012,7 +1013,7 @@ img { display: block; max-width: 100%; height: auto; }
               <li data-reveal="left" data-lag="3" data-stagger="30">Серебряная дорожка и глиттер-бар — добавляем блеска</li>
               <li data-reveal="left" data-lag="4" data-stagger="30">Фотографы и видеографы — ловим ваши лучшие моменты</li>
               <li data-reveal="left" data-lag="5" data-stagger="30">Музыка, танцы и разговоры без оглядки на время</li>
-              <li data-reveal="left" data-lag="6" data-stagger="30">И кое-что ещё, о чём пока помолчим</li>
+              <li data-reveal="left" data-lag="6" data-stagger="30">И кое-что еще, о чем пока помолчим</li>
             </ul>
           </div>
           <div class="ticket__cta">
@@ -1030,7 +1031,7 @@ img { display: block; max-width: 100%; height: auto; }
       <h2 class="finale__title display">
         <span class="muted" data-reveal="right">Таким</span>
         <span class="muted" data-reveal="right" data-lag="1">BRONSUN</span>
-        <span data-reveal="right" data-lag="2">вы ещё не видели.</span>
+        <span data-reveal="right" data-lag="2">вы еще не видели.</span>
         <span class="muted" data-reveal="right" data-lag="3">До встречи.</span>
       </h2>
       <p class="finale__sign display accent" data-reveal="right">Только для своих</p>
