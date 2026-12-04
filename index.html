@@ -83,7 +83,7 @@ img { display: block; max-width: 100%; height: auto; }
 .menu-art--portrait img { border: 1px solid #ffffff70; }
 .menu-art--blue { width: calc(250 * var(--u)); top: calc(131 * var(--u)); left: calc(431 * var(--u)); }
 .nav-links { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(36 * var(--u)) 0; width: min(100%, calc(1028 * var(--u))); }
-.nav-links a { display: inline-flex; align-items: center; min-height: max(44px, calc(48 * var(--u))); max-width: 100%; color: #fff; font: 500 clamp(15px, 2.083vw, 40px)/1.2 Normalidad, var(--display); letter-spacing: 0; text-transform: uppercase; transition: color .22s, filter .22s; }
+.nav-links a { display: inline-flex; align-items: center; min-height: max(44px, calc(48 * var(--u))); max-width: 100%; color: #fff; font: 500 clamp(15px, 2.083vw, 40px)/1.2 var(--display); letter-spacing: 0; text-transform: uppercase; transition: color .22s, filter .22s; }
 .nav-links a:focus-visible { color: var(--teal); }
 @media (hover: hover) {
   .nav-links a:hover { color: var(--teal); }
@@ -121,7 +121,6 @@ img { display: block; max-width: 100%; height: auto; }
   margin-top: calc(16 * var(--u));
   height: clamp(48px, 3.08vw, 59px);
   padding: clamp(12px, .84vw, 16px) clamp(14px, 4.43vw, 85px);
-  font-family: Normalidad, var(--display);
 }
 /* Подпись CTA не должна переноситься: ширина по содержимому, минимум — как в макете. */
 .hero__detail .cta-label { flex: 0 0 auto; width: auto; min-width: clamp(107px, 7.5vw, 144px); white-space: nowrap; }
@@ -208,8 +207,8 @@ img { display: block; max-width: 100%; height: auto; }
 .scale__party img { clip-path: polygon(19.9% 1.7%, 98.1% 16.7%, 80.4% 98%, 1.8% 83.8%); }
 .scale__media.is-pinned .scale__photos { display: grid; }
 .scale__media.is-pinned .scale__set { grid-area: 1 / 1; min-width: 0; }
-.scale__media.is-pinned figure { opacity: var(--photo-alpha, 1); translate: var(--photo-x, 0px) var(--photo-y, 0px); }
-.scale__media.is-pinned [data-photo-in] { opacity: var(--photo-alpha, 0); }
+.is-pinned [data-swap-out], .is-pinned [data-swap-in] { opacity: var(--swap-alpha, 1); translate: var(--swap-x, 0px) var(--swap-y, 0px); }
+.is-pinned [data-swap-in] { opacity: var(--swap-alpha, 0); }
 .numbers { overflow: clip; padding-block: calc(37 * var(--u)) calc(113 * var(--u)); background: linear-gradient(#111 70%,#060606); }
 .numbers__title { text-align: right; font-size: var(--medium); scale: 1.095 1; transform-origin: right center; }
 .numbers__window { margin-top: calc(61 * var(--u)); }
@@ -217,8 +216,12 @@ img { display: block; max-width: 100%; height: auto; }
 .metric { flex: none; min-width: calc(232 * var(--u)); text-transform: uppercase; }
 .metric:first-child { min-width: calc(610 * var(--u)); }
 .metric:nth-child(3) { min-width: calc(622 * var(--u)); }
-.metric dt { color: var(--teal); font: 500 clamp(38px, 6.35vw, 122px)/1 var(--display); letter-spacing: 0; white-space: nowrap; }
-.metric sup { font-size: .48em; vertical-align: top; }
+.metric dt { position: relative; color: var(--teal); font: 500 clamp(38px, 6.35vw, 122px)/1 var(--display); letter-spacing: 0; white-space: nowrap; }
+.metric:first-child { --metric-art-width: 589; }
+.metric:nth-child(2) { --metric-art-width: 183; }
+.metric:nth-child(3) { --metric-art-width: 549; }
+.metric__art { width: calc(var(--metric-art-width) * var(--u)); }
+.metric__plus { position: absolute; width: calc(46 * var(--u)); }
 .metric dd { margin-top: .2em; color: #e0e0e0; font: 500 clamp(13px, 2.28vw, 44px)/1.1 var(--display); letter-spacing: 0; }
 .numbers__note { font-size: var(--medium); margin-top: calc(105 * var(--u)); }
 
@@ -327,7 +330,7 @@ img { display: block; max-width: 100%; height: auto; }
   /* обводка здесь ломает заливку градиентом — заголовок остаётся без неё */
   -webkit-text-stroke: none;
 }
-.tickets__lead { font-size: clamp(24px, 3.65vw, 70px); text-align: center; margin-top: calc(132 * var(--u)); max-width: 1760px; }
+.tickets__lead { font-size: clamp(24px, 3.65vw, 70px); text-align: center; margin-top: max(calc(132 * var(--u)), calc(115 * var(--u) + 12px)); max-width: 1760px; }
 .tickets__lead span { color: #b7b7b7; }
 .ticket-stage {
   display: grid; width: 100%; align-items: center;
@@ -416,6 +419,22 @@ img { display: block; max-width: 100%; height: auto; }
   .scale__lead { width: min(100%, calc(892 * var(--u))); margin-block: calc(36 * var(--u)) calc(106 * var(--u)); line-height: 1; }
   .scale__caption { box-sizing: content-box; max-width: calc(100% - 40 * var(--u)); line-height: 1.2; }
   .scale__caption span, .numbers__note, .dress__text, .see__lead, .finale__sign { scale: 1.08 1; transform-origin: left center; }
+  .metrics {
+    align-items: end; gap: calc(131 * var(--u));
+    padding-inline: max(calc(76.5 * var(--u)), calc((100% - 1767px) / 2)) var(--edge);
+  }
+  .metrics .metric {
+    display: grid; grid-template-rows: calc(153 * var(--u)) auto; row-gap: calc(9 * var(--u));
+    width: calc(247 * var(--u)); min-width: 0;
+  }
+  .metrics .metric:first-child { width: calc(594 * var(--u)); }
+  .metrics .metric:nth-child(3) { width: calc(609.01 * var(--u)); }
+  .metrics .metric:last-child { width: calc(340 * var(--u)); }
+  .metric dt { align-self: end; font-size: calc(130 * var(--u)); line-height: 1.1; }
+  .metric dt:has(.metric__art) { align-self: stretch; padding-top: calc(38 * var(--u)); }
+  .metric dd { margin: 0; color: #cbcbcb; font-size: calc(48 * var(--u)); line-height: 1.2; white-space: nowrap; }
+  .metric__plus { top: 0; left: calc(563 * var(--u)); }
+  .metric:first-child .metric__plus { top: var(--u); left: calc(101 * var(--u)); }
   .numbers__note { margin-inline-start: calc(-14 * var(--u)); }
 
   .venue__labels { padding-bottom: calc(75 * var(--u)); }
@@ -425,7 +444,12 @@ img { display: block; max-width: 100%; height: auto; }
   .venue__right p + p { margin-top: calc(24 * var(--u)); }
   .program { --program-u: min(var(--u), max(.43px, (100svh - 36px) / 1044)); }
   .program__title { font-size: calc(140 * var(--program-u)); }
-  .program .scroll-window { width: min(calc(100% - 2 * var(--edge)), 1800px); margin-inline: auto; }
+  .program .scroll-window { width: min(calc(100% - 2 * var(--edge)), 2012px); margin-inline: auto; }
+  .program .is-program-swap .program__track { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .program .is-program-swap .program__card { grid-row: 1; width: 100%; }
+  .program .is-program-swap .program__card:nth-child(3n + 1) { grid-column: 1; }
+  .program .is-program-swap .program__card:nth-child(3n + 2) { grid-column: 2; }
+  .program .is-program-swap .program__card:nth-child(3n) { grid-column: 3; }
 
   .dress__inner { padding-block: calc(625 * var(--u)) calc(96 * var(--u)); }
   .dress__title, .dress__kicker, .dress__code, .dress__text { line-height: 1.1; }
@@ -452,7 +476,7 @@ img { display: block; max-width: 100%; height: auto; }
   .see__soon { margin-top: calc(30 * var(--u)); }
 
   .tickets__title { margin-top: calc(-106 * var(--u)); line-height: 1.1; }
-  .tickets__lead { margin: calc(51 * var(--u)) calc(34 * var(--u)) 0 0; line-height: 1.1; scale: 1.09 1; }
+  .tickets__lead { margin-inline-end: calc(34 * var(--u)); line-height: 1.1; scale: 1.09 1; }
   .finale { grid-template-columns: minmax(0, 1fr); align-items: center; }
   .finale__inner { padding-block: 0; }
   .finale__title, .finale__sign { margin-inline-start: calc(-17 * var(--u)); }
@@ -534,6 +558,12 @@ img { display: block; max-width: 100%; height: auto; }
   .metric, .metric:first-child, .metric:nth-child(3) { min-width: auto; }
   .metric:first-child { min-width: calc(298 * var(--m)); }
   .metric dt { font-size: clamp(41px, 12.31vw, 58px); }
+  .metric dt:has(.metric__art) { display: flex; align-items: center; min-height: 1em; }
+  .metric:nth-child(3) dt { padding-inline-end: calc(19 * var(--m)); }
+  .metric__art { width: calc(var(--metric-art-width) * .36 * var(--m)); }
+  .metric:first-child .metric__art { width: calc(224 * var(--m)); }
+  .metric__plus { top: 0; left: calc(197 * var(--m)); width: calc(18 * var(--m)); }
+  .metric:first-child .metric__plus { left: calc(44 * var(--m)); }
   .metric dd { font-size: clamp(19px, 6.15vw, 28px); }
   .numbers__note { margin-top: calc(33 * var(--m)); font-size: clamp(21px, 6.15vw, 29px); }
   .mobile-break { display: initial; }
@@ -563,11 +593,6 @@ img { display: block; max-width: 100%; height: auto; }
     padding: calc(24 * var(--m)); border-radius: calc(7 * var(--m));
   }
   .program__card:nth-child(even) { justify-self: end; }
-  .program .is-mobile-paged .program__track { grid-auto-flow: column; grid-auto-columns: 100%; gap: 0; padding-inline: 0; }
-  .program .is-mobile-paged .program__card {
-    justify-self: center; width: calc(100% - 2 * var(--edge));
-    opacity: 1; translate: none;
-  }
   .program__number { font-size: clamp(36px, 12.3vw, 56px); }
   .program__card h3 { margin-top: calc(14 * var(--m)); font-size: clamp(18px, 5.13vw, 24px); }
   .program__copy { max-width: none; margin-top: calc(13 * var(--m)); font-size: clamp(14px, 3.85vw, 17px); line-height: 1.2; }
@@ -620,7 +645,7 @@ img { display: block; max-width: 100%; height: auto; }
   .tickets { background: linear-gradient(160deg, #0e0e0e 9%, #242525 34%, #858689 72%, #0d0d0d 98%); }
   .tickets__inner { padding-bottom: calc(55 * var(--m)); }
   .tickets__title { margin-top: -.5em; font-size: clamp(29px, 9.23vw, 40px); scale: none; color: #fff; background: none; }
-  .tickets__lead { margin-top: calc(25 * var(--m)); font-size: clamp(21px, 6.15vw, 27px); line-height: 1.1; }
+  .tickets__lead { margin-top: calc(42 * var(--m)); font-size: clamp(21px, 6.15vw, 27px); line-height: 1.1; }
   .tickets__lead span { color: inherit; }
   .ticket-stage { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: calc(38 * var(--m)); margin-block: calc(34 * var(--m)) calc(14 * var(--m)); }
   .ticket-benefits {
@@ -754,20 +779,20 @@ img { display: block; max-width: 100%; height: auto; }
     <div class="scale__inner wrap">
       <h2 class="scale__title display silver" data-reveal="left">А теперь<br>представьте<br>масштаб</h2>
       <p class="scale__lead" data-reveal>Когда вокруг вас участники одной команды, сложно представить,<br class="desktop-break"> сколько мастеров в других городах и странах в этот же момент<br class="desktop-break"> готовятся к съёмкам, переснимают ролики и ждут результатов<br class="desktop-break"> очередного задания.</p>
-      <div class="scale__media scroll-scene" data-photo-swap>
+      <div class="scale__media scroll-scene" data-scroll-swap>
         <div class="scroll-frame">
           <p class="scale__caption small-display" data-reveal data-mobile-reveal="left" data-mobile-distance="52">19 марта мы покажем проект целиком. <span>Его географию, лица, работы и истории,<br class="desktop-break"> которые мы прожили за два сезона.</span></p>
           <div class="scale__photos scroll-window" tabindex="0" role="region" aria-label="Фотоколлаж проекта">
             <div class="scale__set">
-              <figure class="scale__earring" data-photo-out=".46" data-photo-from="left"><img src="img/landing/scale-earring.webp" width="940" height="1240" alt="Портрет с сияющей серьгой" loading="lazy" decoding="async"></figure>
-              <figure class="scale__blue" data-photo-out=".25" data-photo-from="right"><img src="img/landing/scale-blue.webp" width="760" height="968" alt="" loading="lazy" decoding="async"></figure>
-              <figure class="scale__mirror" data-photo-out=".06" data-photo-from="right"><img src="img/landing/mirror-portrait-small.webp" width="850" height="1094" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="scale__earring" data-swap-out=".46" data-swap-from="left"><img src="img/landing/scale-earring.webp" width="940" height="1240" alt="Портрет с сияющей серьгой" loading="lazy" decoding="async"></figure>
+              <figure class="scale__blue" data-swap-out=".25" data-swap-from="right"><img src="img/landing/scale-blue.webp" width="760" height="968" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="scale__mirror" data-swap-out=".06" data-swap-from="right"><img src="img/landing/mirror-portrait-small.webp" width="850" height="1094" alt="" loading="lazy" decoding="async"></figure>
             </div>
             <div class="scale__set">
-              <figure class="scale__chrome" data-photo-in=".25" data-photo-from="left"><img src="img/landing/scale-chrome.webp" width="850" height="1031" alt="Портрет с зеркальными украшениями" loading="lazy" decoding="async"></figure>
-              <figure class="scale__crystal" data-photo-in=".06" data-photo-from="right"><img src="img/landing/scale-crystal.webp" width="680" height="747" alt="" loading="lazy" decoding="async"></figure>
-              <figure class="scale__profile" data-photo-in=".46" data-photo-from="left"><img src="img/landing/scale-profile.webp" width="665" height="882" alt="" loading="lazy" decoding="async"></figure>
-              <figure class="scale__party" data-photo-in=".67" data-photo-from="right"><img src="img/landing/scale-party.webp" width="850" height="926" alt="Гостьи в сверкающих нарядах" loading="lazy" decoding="async"></figure>
+              <figure class="scale__chrome" data-swap-in=".25" data-swap-from="left"><img src="img/landing/scale-chrome.webp" width="850" height="1031" alt="Портрет с зеркальными украшениями" loading="lazy" decoding="async"></figure>
+              <figure class="scale__crystal" data-swap-in=".06" data-swap-from="right"><img src="img/landing/scale-crystal.webp" width="680" height="747" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="scale__profile" data-swap-in=".46" data-swap-from="left"><img src="img/landing/scale-profile.webp" width="665" height="882" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="scale__party" data-swap-in=".67" data-swap-from="right"><img src="img/landing/scale-party.webp" width="850" height="926" alt="Гостьи в сверкающих нарядах" loading="lazy" decoding="async"></figure>
             </div>
           </div>
         </div>
@@ -783,9 +808,18 @@ img { display: block; max-width: 100%; height: auto; }
         </div>
         <div class="numbers__window scroll-window" tabindex="0" aria-label="Показатели первого сезона">
           <dl class="metrics scroll-track">
-            <div class="metric" data-reveal data-lag="0" data-stagger="60"><dt>8<sup>+</sup> млн</dt><dd>Охват проекта</dd></div>
-            <div class="metric" data-reveal data-lag="1" data-stagger="60"><dt>14</dt><dd>Стран</dd></div>
-            <div class="metric" data-reveal data-lag="2" data-stagger="60"><dt>2 000<sup>+</sup></dt><dd>Работ</dd></div>
+            <div class="metric" data-reveal data-lag="0" data-stagger="60">
+              <dt><span class="vh">8+ млн</span><img class="metric__art" src="img/landing/metric-reach.svg" width="589" height="89" alt=""><img class="metric__plus" src="img/landing/metric-plus.svg" width="46" height="40" alt=""></dt>
+              <dd>Охват проекта</dd>
+            </div>
+            <div class="metric" data-reveal data-lag="1" data-stagger="60">
+              <dt><span class="vh">14</span><img class="metric__art" src="img/landing/metric-countries.svg" width="183" height="90" alt=""></dt>
+              <dd>Стран</dd>
+            </div>
+            <div class="metric" data-reveal data-lag="2" data-stagger="60">
+              <dt><span class="vh">2 000+</span><img class="metric__art" src="img/landing/metric-works.svg" width="549" height="94" alt=""><img class="metric__plus" src="img/landing/metric-plus.svg" width="46" height="40" alt=""></dt>
+              <dd>Работ</dd>
+            </div>
             <div class="metric" data-reveal data-lag="3" data-stagger="60"><dt>28</dt><dd>Эфиров</dd></div>
           </dl>
         </div>
@@ -820,12 +854,12 @@ img { display: block; max-width: 100%; height: auto; }
   </section>
 
   <section class="program" id="program" aria-labelledby="program-title">
-    <div class="scroll-scene" data-scroll-scene data-pace="1.1" data-mobile-pace=".95">
+    <div class="scroll-scene" data-scroll-swap data-pace="1.35">
       <div class="scroll-frame">
         <div class="wrap"><h2 class="program__title display" id="program-title" data-reveal="left">Что будет</h2></div>
         <div class="scroll-window" tabindex="0" role="region" aria-label="Программа выпускного">
           <ul class="program__track scroll-track">
-            <li class="program__card" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
+            <li class="program__card" data-swap-out=".12" data-swap-from="left" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
               <span class="program__number display" aria-hidden="true">01</span>
               <h3>Момент<br class="desktop-break"> признания</h3>
               <div class="program__copy">
@@ -834,12 +868,12 @@ img { display: block; max-width: 100%; height: auto; }
                 <p>И, конечно, поблагодарим тех, кто был рядом с вами на протяжении всего сезона.</p>
               </div>
             </li>
-            <li class="program__card" data-reveal data-lag="1" data-mobile-reveal="left" data-mobile-distance="52">
+            <li class="program__card" data-swap-out=".40" data-swap-from="right" data-reveal data-lag="1" data-mobile-reveal="left" data-mobile-distance="52">
               <span class="program__number display" aria-hidden="true">02</span>
               <h3>Серебряная<br class="desktop-break"> дорожка</h3>
               <p class="program__copy">Вы два сезона создавали красивый контент, подбирали образы для моделей и искали удачные ракурсы. В этот вечер главными героями съёмки будете вы. Фотографы, видеографы и немного светской хроники BRONSUN.</p>
             </li>
-            <li class="program__card" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
+            <li class="program__card" data-swap-out=".68" data-swap-from="left" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
               <span class="program__number display" aria-hidden="true">03</span>
               <h3>Иммерсивное шоу и стена воспоминаний</h3>
               <div class="program__copy">
@@ -847,17 +881,17 @@ img { display: block; max-width: 100%; height: auto; }
                 <p>Соберём на одной стене фотографии, лучшие работы, знакомые лица и любимые моменты двух сезонов. Ищите себя, находите своих и обязательно фотографируйтесь.</p>
               </div>
             </li>
-            <li class="program__card" data-reveal data-mobile-reveal="left" data-mobile-distance="52">
+            <li class="program__card" data-swap-in=".12" data-swap-from="right" data-reveal data-mobile-reveal="left" data-mobile-distance="52">
               <span class="program__number display" aria-hidden="true">04</span>
               <h3>О будущем</h3>
               <p class="program__copy">Приоткроем планы BRONSUN, расскажем о том, что готовим для мастеров, и поделимся новостями о развитии нашего сообщества.</p>
             </li>
-            <li class="program__card" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
+            <li class="program__card" data-swap-in=".40" data-swap-from="left" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
               <span class="program__number display" aria-hidden="true">05</span>
               <h3>Глиттер-бар</h3>
               <p class="program__copy">Если вашему образу не хватает немного блеска, добавим его на месте. В зоне встречи гостей будут работать визажисты. Серебряные акценты, стразы и сияющие детали вполне уместны. Сегодня можно чуть больше, чем обычно.</p>
             </li>
-            <li class="program__card" data-reveal data-mobile-reveal="left" data-mobile-distance="52">
+            <li class="program__card" data-swap-in=".68" data-swap-from="right" data-reveal data-mobile-reveal="left" data-mobile-distance="52">
               <span class="program__number display" aria-hidden="true">06</span>
               <h3>А теперь празднуем</h3>
               <div class="program__copy">
@@ -1076,25 +1110,25 @@ img { display: block; max-width: 100%; height: auto; }
   const parallax = Array.from(document.querySelectorAll('[data-parallax]'), element => ({
     element, section: element.parentElement
   }));
-  const scenes = Array.from(document.querySelectorAll('[data-scroll-scene], [data-photo-swap]'), scene => ({
+  const scenes = Array.from(document.querySelectorAll('[data-scroll-scene], [data-scroll-swap]'), scene => ({
     scene,
     frame: scene.querySelector('.scroll-frame'),
     viewport: scene.querySelector('.scroll-window'),
     track: scene.querySelector('.scroll-track'),
-    swap: scene.hasAttribute('data-photo-swap'),
     scrollThrough: scene.hasAttribute('data-scroll-through'),
     program: scene.closest('#program'),
-    photos: Array.from(scene.querySelectorAll('[data-photo-in], [data-photo-out]'), photo => ({
-      photo,
-      enters: photo.hasAttribute('data-photo-in'),
-      start: Number(photo.dataset.photoIn ?? photo.dataset.photoOut)
+    swaps: Array.from(scene.querySelectorAll('[data-swap-in], [data-swap-out]'), element => ({
+      element,
+      enters: element.hasAttribute('data-swap-in'),
+      start: Number(element.dataset.swapIn ?? element.dataset.swapOut),
+      side: element.dataset.swapFrom === 'left' ? -1 : 1
     })),
     pace: Number(scene.dataset.pace) || 1,
     mobilePace: Number(scene.dataset.mobilePace) || 0,
     travel: 0,
     distance: 0,
     top: 0,
-    mobilePaged: false,
+    swapping: false,
     nativeProgress: 0,
     nativeOffset: 0
   }));
@@ -1108,8 +1142,8 @@ img { display: block; max-width: 100%; height: auto; }
     const viewportHeight = window.innerHeight;
     const desktop = wide.matches;
     for (const item of scenes) {
-      const mobileProgram = Boolean(item.program) && !desktop && !reduced.matches;
-      if (item.program) item.scene.classList.toggle('is-mobile-paged', mobileProgram);
+      const swapping = item.swaps.length > 0 && (!item.program || desktop) && !reduced.matches;
+      if (item.program) item.scene.classList.toggle('is-program-swap', swapping);
       const travel = item.track ? Math.max(0, item.track.scrollWidth - item.viewport.clientWidth) : 0;
       const frameHeight = item.frame.offsetHeight;
       if (item.scrollThrough) {
@@ -1124,11 +1158,11 @@ img { display: block; max-width: 100%; height: auto; }
         continue;
       }
       const pace = desktop ? item.pace : item.mobilePace;
-      const active = !reduced.matches && (item.swap || (pace > 0 && travel > 1)) && frameHeight < viewportHeight - 22;
-      item.mobilePaged = mobileProgram && active;
-      if (mobileProgram && !active) item.scene.classList.remove('is-mobile-paged');
+      const active = !reduced.matches && (swapping || (pace > 0 && travel > 1)) && frameHeight < viewportHeight - 22;
+      item.swapping = swapping && active;
+      if (item.program && !active) item.scene.classList.remove('is-program-swap');
       item.travel = active ? travel : 0;
-      item.distance = active ? (item.swap ? Math.max(350, frameHeight * .95) : Math.max(195, travel * pace)) : 0;
+      item.distance = active ? (swapping ? Math.max(350, frameHeight * .95 * item.pace) : Math.max(195, travel * pace)) : 0;
       item.top = Math.max(0, (viewportHeight - frameHeight) / 2);
       if (item.program) {
         const anchorOffset = parseFloat(getComputedStyle(item.program).scrollMarginTop);
@@ -1220,14 +1254,20 @@ img { display: block; max-width: 100%; height: auto; }
     });
     scenes.forEach((item, index) => {
       if (!item.distance) return;
-      if (item.swap) {
-        for (const {photo, enters, start} of item.photos) {
-          const phase = smooth(clamp((progress[index] - start) / .19));
+      if (item.swapping) {
+        const duration = item.program ? .23 : .19;
+        const motionScale = item.program ? Math.min(window.innerWidth / 1920, 1) : 1;
+        for (const {element, enters, start, side} of item.swaps) {
+          const progressInSlot = clamp((progress[index] - start) / duration);
+          const phase = item.program
+            ? smooth(clamp(enters ? (progressInSlot - .5) * 2 : progressInSlot * 2))
+            : smooth(progressInSlot);
           const alpha = enters ? phase : 1 - phase;
-          const side = photo.dataset.photoFrom === 'left' ? -1 : 1;
-          photo.style.setProperty('--photo-alpha', alpha.toFixed(3));
-          photo.style.setProperty('--photo-y', ((1 - alpha) * (enters ? 24 : -20)).toFixed(2) + 'px');
-          photo.style.setProperty('--photo-x', ((1 - alpha) * (enters ? 64 : 34) * side).toFixed(2) + 'px');
+          const xDistance = item.program ? (enters ? 128 : 92) : (enters ? 64 : 34);
+          const yDistance = item.program ? (enters ? 34 : -28) : (enters ? 24 : -20);
+          element.style.setProperty('--swap-alpha', alpha.toFixed(3));
+          element.style.setProperty('--swap-y', ((1 - alpha) * yDistance * motionScale).toFixed(2) + 'px');
+          element.style.setProperty('--swap-x', ((1 - alpha) * xDistance * motionScale * side).toFixed(2) + 'px');
         }
       } else if (item.scrollThrough && !desktop) {
         const nextProgress = item.travel * progress[index];
@@ -1241,11 +1281,6 @@ img { display: block; max-width: 100%; height: auto; }
           : Math.max(0, Math.min(item.travel, item.nativeOffset + delta));
         item.viewport.scrollLeft = item.nativeOffset;
         item.nativeProgress = nextProgress;
-      } else if (item.mobilePaged) {
-        const page = progress[index] * (item.track.children.length - 1);
-        const indexBefore = Math.floor(page);
-        const transition = smooth(clamp((page - indexBefore - .22) / .56));
-        item.scene.style.setProperty('--track-x', (-(indexBefore + transition) * item.viewport.clientWidth).toFixed(2) + 'px');
       } else {
         item.scene.style.setProperty('--track-x', (-item.travel * progress[index]).toFixed(2) + 'px');
       }
