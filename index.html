@@ -187,7 +187,7 @@ img { display: block; max-width: 100%; height: auto; }
 .scale__title { text-align: right; transform-origin: right center; }
 .scale__lead { width: min(100%, calc(890 * var(--u))); margin: calc(35 * var(--u)) 0 calc(70 * var(--u)) auto; text-align: right; }
 .scale__media { --photo-frame: min(calc(950 * var(--u)), 88svh); }
-.scale__caption { position: absolute; z-index: 2; inset: 0 auto auto 0; width: min(53%, calc(954 * var(--u))); padding: clamp(9px, 1.05vw, 20px); text-shadow: 0 1px 5px #000; pointer-events: none; }
+.scale__caption { position: absolute; z-index: 2; inset: 0 auto auto 0; width: min(53%, calc(954 * var(--u))); padding: clamp(9px, 1.05vw, 20px); pointer-events: none; }
 .scale__caption span { display: block; }
 .scale__photos { display: flex; scroll-snap-type: x mandatory; }
 .scale__set { position: relative; flex: 0 0 100%; height: var(--photo-frame); scroll-snap-align: start; }
@@ -825,19 +825,19 @@ img { display: block; max-width: 100%; height: auto; }
         </div>
         <div class="numbers__window scroll-window" tabindex="0" aria-label="Показатели первого сезона">
           <dl class="metrics scroll-track">
-            <div class="metric" data-reveal data-lag="0" data-stagger="60">
+            <div class="metric" data-reveal="left" data-lag="0" data-stagger="60">
               <dt>8<sup class="metric__plus">+</sup> млн</dt>
               <dd>Охват проекта</dd>
             </div>
-            <div class="metric" data-reveal data-lag="1" data-stagger="60">
+            <div class="metric" data-reveal="left" data-lag="1" data-stagger="60">
               <dt><span class="vh">14</span><img class="metric__art" src="img/landing/metric-countries.svg" width="183" height="90" alt=""></dt>
               <dd>Стран</dd>
             </div>
-            <div class="metric" data-reveal data-lag="2" data-stagger="60">
+            <div class="metric" data-reveal="left" data-lag="2" data-stagger="60">
               <dt><span class="vh">2 000+</span><img class="metric__art" src="img/landing/metric-works.svg" width="549" height="94" alt=""><img class="metric__plus" src="img/landing/metric-plus.svg" width="46" height="40" alt=""></dt>
               <dd>Работ</dd>
             </div>
-            <div class="metric" data-reveal data-lag="3" data-stagger="60"><dt>28</dt><dd>Эфиров</dd></div>
+            <div class="metric" data-reveal="left" data-lag="3" data-stagger="60"><dt>28</dt><dd>Эфиров</dd></div>
           </dl>
         </div>
       </div>
