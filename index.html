@@ -162,6 +162,8 @@ img { display: block; max-width: 100%; height: auto; }
 
 .scroll-frame { position: relative; }
 .scroll-window { overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+.carousel__window, .program .scroll-window { scrollbar-width: none; }
+.carousel__window::-webkit-scrollbar, .program .scroll-window::-webkit-scrollbar { display: none; }
 .scroll-window:focus-visible { outline-offset: -3px; }
 .scroll-scene.is-pinned { height: calc(var(--frame-height) + var(--scroll-space)); overflow-anchor: none; }
 .scroll-scene.is-pinned > .scroll-frame { position: sticky; top: var(--pin-top); }
@@ -175,7 +177,7 @@ img { display: block; max-width: 100%; height: auto; }
 .carousel__first { position: relative; width: min(100vw, 1920px); min-height: calc(824 * var(--u)); flex: none; }
 .carousel__first figure { position: absolute; }
 .carousel__first .party-group { width: 43%; top: 1%; left: 1%; }
-.carousel__first .party-check { width: 19%; bottom: 3%; left: -1%; }
+.carousel__first .party-check { z-index: 1; width: 19%; bottom: 3%; left: -1%; }
 .carousel__first .party-table { width: 37%; bottom: 5%; left: 36%; }
 .carousel__first .party-guests { width: 25%; bottom: 15%; right: 2%; }
 .carousel__item { flex: none; width: clamp(210px, 34vw, 654px); padding-block: calc(115 * var(--u)) calc(45 * var(--u)); }
@@ -198,7 +200,7 @@ img { display: block; max-width: 100%; height: auto; }
 .scale__blue { width: 27%; bottom: 3%; left: 47%; }
 .scale__blue img { clip-path: polygon(3.2% 1.4%, 98.6% 2.7%, 96.6% 98.4%, 1.5% 96%); }
 .scale__mirror { width: 29%; bottom: 14%; right: 3%; }
-.scale__mirror img { clip-path: polygon(85.3% 1.8%, 98.2% 90.6%, 13.9% 98%, 1.7% 8.3%); }
+.scale__mirror img { width: 90%; margin-inline: auto; rotate: -8deg; }
 .scale__chrome { width: min(34%, calc(613 * var(--u)), calc(.53 * var(--photo-frame))); top: 21%; left: 34%; }
 .scale__crystal { width: min(27%, calc(499 * var(--u)), calc(.46 * var(--photo-frame))); top: 6%; right: 4%; }
 .scale__profile { width: min(21%, calc(382 * var(--u)), calc(.32 * var(--photo-frame))); bottom: 4%; left: 15%; }
@@ -233,21 +235,21 @@ img { display: block; max-width: 100%; height: auto; }
 .venue__right p + p { margin-top: .85em; }
 .venue__right figure { width: min(100%, 864px); }
 
-.program { background: #111; padding-block: calc(25 * var(--u)) calc(107 * var(--u)); scroll-margin-top: min(22vh, calc(160 * var(--u))); }
+.program { --program-u: var(--u); background: #111; padding-block: calc(61 * var(--u)) calc(89 * var(--u)); scroll-margin-top: min(22vh, calc(160 * var(--u))); }
 .program__title { color: #515151; text-align: right; scale: 1.095 1; transform-origin: right center; }
-.program__track { margin-top: calc(50 * var(--u)); gap: calc(159 * var(--u)); padding-inline: max(var(--edge), calc((100vw - 1800px) / 2)); }
-.program__card { flex: none; display: grid; align-content: start; justify-items: end; width: var(--card-w, calc(900 * var(--u))); gap: calc(22 * var(--u)); }
-.program__card h3 { width: min(var(--head-w, 100%), 100%); font: 500 clamp(19px, 2.5vw, 48px)/1.08 var(--display); color: var(--teal); text-transform: uppercase; letter-spacing: 0; text-align: right; scale: 1.095 1; transform-origin: right center; }
-.program__card p { width: var(--text-w, 100%); margin-inline-start: auto; text-align: right; }
-.program__card > div { width: 100%; }
+.program__track { margin-top: calc(80 * var(--program-u)); gap: calc(16 * var(--program-u)); }
+.program__card {
+  flex: none; display: grid; align-content: start; min-width: 0;
+  width: calc(660 * var(--u)); min-height: calc(810 * var(--program-u));
+  padding: calc(51 * var(--program-u)) calc(40 * var(--program-u)) calc(40 * var(--program-u));
+  border-radius: calc(10 * var(--program-u));
+  color: #fff; text-shadow: 0 1px 2px #0009;
+  background: #6a6b6d url("img/landing/program-card-silver.webp") center / 100% 100% no-repeat;
+}
+.program__number { justify-self: start; font-size: calc(96 * var(--program-u)); line-height: 1.1; }
+.program__card h3 { margin-top: calc(36 * var(--program-u)); font: 500 calc(36 * var(--program-u))/1.1 var(--display); text-transform: uppercase; }
+.program__copy { margin-top: calc(26 * var(--program-u)); max-width: calc(540 * var(--u)); font-size: calc(28 * var(--program-u)); line-height: 1; }
 .program__card p + p { margin-top: .55em; }
-.program__card:nth-child(1) { --card-w: calc(900 * var(--u)); --head-w: calc(900 * var(--u)); --text-w: calc(793 * var(--u)); }
-.program__card:nth-child(2) { --card-w: calc(1013 * var(--u)); --head-w: calc(1013 * var(--u)); --text-w: calc(859 * var(--u)); }
-.program__card:nth-child(3) { --card-w: calc(900 * var(--u)); --head-w: calc(882 * var(--u)); --text-w: calc(793 * var(--u)); }
-.program__card:nth-child(4) { --card-w: calc(900 * var(--u)); --head-w: calc(1027 * var(--u)); --text-w: calc(835 * var(--u)); }
-.program__card:nth-child(5) { --card-w: calc(900 * var(--u)); --head-w: calc(560 * var(--u)); --text-w: calc(732 * var(--u)); }
-.program__card:nth-child(6) { --card-w: calc(900 * var(--u)); --head-w: calc(627 * var(--u)); --text-w: calc(860 * var(--u)); }
-.program__card:nth-child(7) { --card-w: calc(900 * var(--u)); --head-w: calc(923 * var(--u)); --text-w: calc(900 * var(--u)); }
 .mobile-break { display: none; }
 
 .dress { display: grid; align-items: end; min-height: calc(1946 * var(--u)); background: #13171a; }
@@ -268,6 +270,7 @@ img { display: block; max-width: 100%; height: auto; }
 .guests__signature { grid-column: 3/11; width: 100%; margin-top: calc(55 * var(--u)); }
 .guests__stars { grid-column: 11/-1; justify-self: end; width: 87%; margin-right: calc(-142 * var(--u)); }
 .guests__mirror { grid-column: 6/11; grid-row: 2; justify-self: end; width: 94%; margin-top: calc(-385 * var(--u)); }
+.guests__mirror img { width: 91%; margin-inline: auto; aspect-ratio: 1.3; object-fit: cover; object-position: center top; rotate: 14deg; }
 .guests__silver { z-index: 1; grid-column: 10/12; grid-row: 2; margin-top: calc(-385 * var(--u)); }
 .forwhom__notes { grid-column: 1/6; grid-row: 2; z-index: 1; margin-top: calc(-91 * var(--u)); }
 .forwhom__notes p + p { margin-top: .85em; }
@@ -351,7 +354,8 @@ img { display: block; max-width: 100%; height: auto; }
 .ticket__cta { width: min(100%, 570px); text-align: center; }
 .ticket-note { margin-top: 13px; font-size: 16px; text-align: center; }
 
-.finale { display: grid; align-items: end; min-height: calc(1791 * var(--u)); background: #050505; }
+.finale { display: grid; align-items: end; aspect-ratio: 2178 / 2802; background: #050505; }
+.finale .visual { opacity: .8; }
 .finale::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#050505,transparent 11%,transparent 62%,#050505 100%); }
 .finale__inner { padding-block: calc(545 * var(--u)) calc(157 * var(--u)); }
 .finale__title { font-size: clamp(27px, 7.05vw, 135px); }
@@ -378,7 +382,7 @@ img { display: block; max-width: 100%; height: auto; }
 [data-parallax] { translate: 0 var(--parallax-y, 0px); }
 
 @media (min-width: 768px) {
-  .hall__grid, .scale__lead, .venue__right, .program__card p, .dress__silver, .forwhom__lead, .forwhom__notes {
+  .hall__grid, .scale__lead, .venue__right, .dress__silver, .forwhom__lead, .forwhom__notes {
     font-size: clamp(14px, 1.4584vw, 28px);
   }
   :is(.hero, .venue__scene, .dress, .see, .finale) .visual img { object-fit: contain; }
@@ -386,7 +390,6 @@ img { display: block; max-width: 100%; height: auto; }
   .venue__scene { aspect-ratio: 1920 / 1288; }
   .dress { aspect-ratio: 1920 / 1946; }
   .see { aspect-ratio: 1920 / 1576; }
-  .finale { aspect-ratio: 1920 / 1791; }
   .hero__inner { min-height: 0; padding-top: calc(190 * var(--u)); }
   .hero__title { row-gap: 0; line-height: 1.2; }
   .hero__title span:first-child { margin-inline-start: calc(-7 * var(--u)); }
@@ -420,9 +423,9 @@ img { display: block; max-width: 100%; height: auto; }
   .venue__body { grid-template-columns: minmax(0, 45%) minmax(0, 1fr); gap: 0; }
   .venue__right { margin-top: calc(158 * var(--u)); gap: calc(63 * var(--u)); line-height: 1; }
   .venue__right p + p { margin-top: calc(24 * var(--u)); }
-  .program__card { gap: calc(26 * var(--u)); }
-  .program__card h3 { text-align: left; transform-origin: left center; line-height: 1.1; }
-  .program__card p { line-height: 1; }
+  .program { --program-u: min(var(--u), max(.43px, (100svh - 36px) / 1044)); }
+  .program__title { font-size: calc(140 * var(--program-u)); }
+  .program .scroll-window { width: min(calc(100% - 2 * var(--edge)), 1800px); margin-inline: auto; }
 
   .dress__inner { padding-block: calc(625 * var(--u)) calc(96 * var(--u)); }
   .dress__title, .dress__kicker, .dress__code, .dress__text { line-height: 1.1; }
@@ -450,8 +453,8 @@ img { display: block; max-width: 100%; height: auto; }
 
   .tickets__title { margin-top: calc(-106 * var(--u)); line-height: 1.1; }
   .tickets__lead { margin: calc(51 * var(--u)) calc(34 * var(--u)) 0 0; line-height: 1.1; scale: 1.09 1; }
-  .finale { grid-template-columns: minmax(0, 1fr); align-items: start; }
-  .finale__inner { padding-top: calc(672 * var(--u)); }
+  .finale { grid-template-columns: minmax(0, 1fr); align-items: center; }
+  .finale__inner { padding-block: 0; }
   .finale__title, .finale__sign { margin-inline-start: calc(-17 * var(--u)); }
   .finale__title { font-size: min(7.292vw, 140px); line-height: 1.1; }
   .finale__title span { white-space: nowrap; }
@@ -502,15 +505,15 @@ img { display: block; max-width: 100%; height: auto; }
   .hall__grid p:first-child { max-width: calc(332 * var(--m)); }
   .hall__grid p:last-child { max-width: calc(281 * var(--m)); margin: 0 0 0 auto; }
   .carousel__caption { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
-  .carousel__track { align-items: start; gap: calc(12 * var(--m)); }
-  .carousel__first { display: flex; gap: calc(5 * var(--m)); width: max-content; min-height: calc(220 * var(--m)); }
-  .carousel__first figure { position: relative; inset: auto; flex: none; }
-  .carousel__first .party-check { order: -1; width: calc(170 * var(--m)); margin-inline-start: calc(-67 * var(--m)); }
-  .carousel__first .party-group { width: calc(207 * var(--m)); margin-top: calc(28 * var(--m)); }
-  .carousel__first .party-table { width: calc(230 * var(--m)); margin-top: calc(11 * var(--m)); }
-  .carousel__first .party-guests { width: calc(154 * var(--m)); }
-  .carousel__item { width: calc(210 * var(--m)); padding-block: calc(10 * var(--m)); }
-  .carousel__item:nth-child(odd) { width: calc(176 * var(--m)); }
+  .carousel__track { gap: calc(8 * var(--m)); padding: 4px var(--edge) calc(12 * var(--m)); }
+  .carousel__first { display: flex; align-items: center; gap: inherit; width: max-content; min-height: 0; }
+  .carousel__first figure { position: static; flex: none; }
+  .carousel__first .party-check { width: calc(148 * var(--m)); }
+  .carousel__first .party-group { width: calc(190 * var(--m)); }
+  .carousel__first .party-table { width: calc(206 * var(--m)); }
+  .carousel__first .party-guests { width: calc(150 * var(--m)); }
+  .carousel__item { width: calc(190 * var(--m)); padding-block: 0; }
+  .carousel__item:nth-child(odd) { width: calc(152 * var(--m)); }
   .scale__inner { padding-block: calc(112 * var(--m)) calc(42 * var(--m)); }
   .scale__title { font-size: clamp(27px, 8.2vw, 38px); }
   .scale__lead { width: min(86%, 480px); margin: 16px 0 calc(45 * var(--m)) auto; }
@@ -554,12 +557,20 @@ img { display: block; max-width: 100%; height: auto; }
   .program { padding-block: 0 calc(64 * var(--m)); scroll-margin-top: calc(60 * var(--m)); }
   .program__title { text-align: center; font-size: clamp(33px, 10.77vw, 50px); }
   .program .scroll-window { overflow: clip; }
-  .program__track { display: grid; width: 100%; gap: calc(47 * var(--m)); margin-top: calc(40 * var(--m)); padding-inline: var(--edge); }
-  .program__card { width: min(100%, calc(327 * var(--m))); gap: 10px; justify-items: stretch; }
-  .program__card:nth-child(even) { justify-self: end; text-align: right; }
-  .program__card h3 { width: 100%; text-align: inherit; font-size: clamp(21px, 6.15vw, 29px); }
-  .program__card p { width: 100%; text-align: inherit; }
-  .program__card > div { width: 100%; }
+  .program__track { display: grid; width: 100%; gap: calc(18 * var(--m)); margin-top: calc(33 * var(--m)); padding-inline: var(--edge); }
+  .program__card {
+    width: min(100%, calc(334 * var(--m))); min-height: 0;
+    padding: calc(24 * var(--m)); border-radius: calc(7 * var(--m));
+  }
+  .program__card:nth-child(even) { justify-self: end; }
+  .program .is-mobile-paged .program__track { grid-auto-flow: column; grid-auto-columns: 100%; gap: 0; padding-inline: 0; }
+  .program .is-mobile-paged .program__card {
+    justify-self: center; width: calc(100% - 2 * var(--edge));
+    opacity: 1; translate: none;
+  }
+  .program__number { font-size: clamp(36px, 12.3vw, 56px); }
+  .program__card h3 { margin-top: calc(14 * var(--m)); font-size: clamp(18px, 5.13vw, 24px); }
+  .program__copy { max-width: none; margin-top: calc(13 * var(--m)); font-size: clamp(14px, 3.85vw, 17px); line-height: 1.2; }
   .dress { min-height: 0; }
   .dress .visual { height: calc(786 * var(--m)); }
   .dress .visual img { object-position: center bottom; }
@@ -621,7 +632,7 @@ img { display: block; max-width: 100%; height: auto; }
   .ticket-benefits li + li { margin-top: 0; }
   .ticket__cta .cta { width: 100%; background: var(--teal); }
   .finale { min-height: 480px; }
-  .finale .visual img { object-position: 55% center; }
+  .finale .visual img { object-fit: contain; object-position: center top; }
   .finale__inner { padding-block: clamp(210px, 56vw, 400px) 52px; }
   .finale__sign { margin-top: 29px; }
   .footer__inner { padding-block: 32px 26px; gap: 22px; }
@@ -719,11 +730,11 @@ img { display: block; max-width: 100%; height: auto; }
           <div class="carousel__caption wrap">
             <h2 class="display" id="gallery-title" data-reveal>Поводов для праздника<br>у нас накопилось достаточно</h2>
           </div>
-          <div class="scroll-window" tabindex="0" aria-label="Фотографии первого выпускного">
+          <div class="carousel__window scroll-window" tabindex="0" role="region" aria-label="Фотографии первого выпускного">
             <ul class="carousel__track scroll-track">
               <li class="carousel__first" aria-label="Коллаж с первого выпускного">
-                <figure class="party-group"><img src="img/landing/party-group.webp" width="950" height="873" alt="Общая фотография участников" loading="lazy" decoding="async"></figure>
                 <figure class="party-check"><img src="img/landing/party-check.webp" width="640" height="751" alt="Участники на сцене с большим чеком" loading="lazy" decoding="async"></figure>
+                <figure class="party-group"><img src="img/landing/party-group.webp" width="950" height="873" alt="Общая фотография участников" loading="lazy" decoding="async"></figure>
                 <figure class="party-table"><img src="img/landing/party-table.webp" width="950" height="626" alt="Гости за праздничным столом" loading="lazy" decoding="async"></figure>
                 <figure class="party-guests"><img src="img/landing/party-guests.webp" width="760" height="903" alt="Гостьи первого выпускного" loading="lazy" decoding="async"></figure>
               </li>
@@ -750,7 +761,7 @@ img { display: block; max-width: 100%; height: auto; }
             <div class="scale__set">
               <figure class="scale__earring" data-photo-out=".46" data-photo-from="left"><img src="img/landing/scale-earring.webp" width="940" height="1240" alt="Портрет с сияющей серьгой" loading="lazy" decoding="async"></figure>
               <figure class="scale__blue" data-photo-out=".25" data-photo-from="right"><img src="img/landing/scale-blue.webp" width="760" height="968" alt="" loading="lazy" decoding="async"></figure>
-              <figure class="scale__mirror" data-photo-out=".06" data-photo-from="right"><img src="img/landing/scale-mirror.webp" width="770" height="948" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="scale__mirror" data-photo-out=".06" data-photo-from="right"><img src="img/landing/mirror-portrait-small.webp" width="850" height="1094" alt="" loading="lazy" decoding="async"></figure>
             </div>
             <div class="scale__set">
               <figure class="scale__chrome" data-photo-in=".25" data-photo-from="left"><img src="img/landing/scale-chrome.webp" width="850" height="1031" alt="Портрет с зеркальными украшениями" loading="lazy" decoding="async"></figure>
@@ -809,42 +820,47 @@ img { display: block; max-width: 100%; height: auto; }
   </section>
 
   <section class="program" id="program" aria-labelledby="program-title">
-    <div class="scroll-scene" data-scroll-scene data-pace="1.1">
+    <div class="scroll-scene" data-scroll-scene data-pace="1.1" data-mobile-pace=".95">
       <div class="scroll-frame">
         <div class="wrap"><h2 class="program__title display" id="program-title" data-reveal="left">Что будет</h2></div>
-        <div class="scroll-window" tabindex="0" aria-label="Программа выпускного">
+        <div class="scroll-window" tabindex="0" role="region" aria-label="Программа выпускного">
           <ul class="program__track scroll-track">
             <li class="program__card" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
-              <h3>01. Момент признания</h3>
-              <div>
-                <p>Тот самый момент, которого многие из вас ждали<br class="desktop-break"> последние месяцы.</p>
-                <p>На сцене отметим достижения участников проекта,<br class="desktop-break"> поздравим амбассадоров, топ-амбассадоров и новых<br class="desktop-break"> тренеров бренда.</p>
-                <p>И, конечно, поблагодарим тех, кто был рядом с вами на<br class="desktop-break"> протяжении всего сезона.</p>
+              <span class="program__number display" aria-hidden="true">01</span>
+              <h3>Момент<br class="desktop-break"> признания</h3>
+              <div class="program__copy">
+                <p>Тот самый момент, которого многие из вас ждали последние месяцы.</p>
+                <p>На сцене отметим достижения участников проекта, поздравим амбассадоров, топ-амбассадоров и новых тренеров бренда.</p>
+                <p>И, конечно, поблагодарим тех, кто был рядом с вами на протяжении всего сезона.</p>
               </div>
             </li>
             <li class="program__card" data-reveal data-lag="1" data-mobile-reveal="left" data-mobile-distance="52">
-              <h3>02. Серебряная дорожка</h3>
-              <p>Вы два сезона создавали красивый контент, подбирали образы<br class="desktop-break"> для моделей и искали удачные ракурсы. В этот вечер главными<br class="desktop-break"> героями съёмки будете вы. Фотографы, видеографы и немного<br class="desktop-break"> светской хроники BRONSUN.</p>
+              <span class="program__number display" aria-hidden="true">02</span>
+              <h3>Серебряная<br class="desktop-break"> дорожка</h3>
+              <p class="program__copy">Вы два сезона создавали красивый контент, подбирали образы для моделей и искали удачные ракурсы. В этот вечер главными героями съёмки будете вы. Фотографы, видеографы и немного светской хроники BRONSUN.</p>
             </li>
             <li class="program__card" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
-              <h3>03. Иммерсивное шоу</h3>
-              <p>Главное открытие вечера. Покажем, какой путь мы прошли вместе, сколько людей стали частью проекта и сколько всего произошло за два сезона. Рассказывать больше пока не будем. Это нужно увидеть.</p>
+              <span class="program__number display" aria-hidden="true">03</span>
+              <h3>Иммерсивное шоу и стена воспоминаний</h3>
+              <div class="program__copy">
+                <p>Главное открытие вечера. Покажем, какой путь мы прошли вместе, сколько людей стали частью проекта и сколько всего произошло за два сезона. Рассказывать больше пока не будем. Это нужно увидеть.</p>
+                <p>Соберём на одной стене фотографии, лучшие работы, знакомые лица и любимые моменты двух сезонов. Ищите себя, находите своих и обязательно фотографируйтесь.</p>
+              </div>
             </li>
             <li class="program__card" data-reveal data-mobile-reveal="left" data-mobile-distance="52">
-              <h3>04. Стена воспоминаний</h3>
-              <p>Соберём на одной стене фотографии, лучшие работы, знакомые лица и любимые моменты двух сезонов. Ищите себя, находите своих и обязательно фотографируйтесь.</p>
+              <span class="program__number display" aria-hidden="true">04</span>
+              <h3>О будущем</h3>
+              <p class="program__copy">Приоткроем планы BRONSUN, расскажем о том, что готовим для мастеров, и поделимся новостями о развитии нашего сообщества.</p>
             </li>
             <li class="program__card" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
-              <h3>05. О будущем</h3>
-              <p>Приоткроем планы BRONSUN, расскажем о том, что готовим для мастеров, и поделимся новостями о развитии нашего сообщества.</p>
+              <span class="program__number display" aria-hidden="true">05</span>
+              <h3>Глиттер-бар</h3>
+              <p class="program__copy">Если вашему образу не хватает немного блеска, добавим его на месте. В зоне встречи гостей будут работать визажисты. Серебряные акценты, стразы и сияющие детали вполне уместны. Сегодня можно чуть больше, чем обычно.</p>
             </li>
             <li class="program__card" data-reveal data-mobile-reveal="left" data-mobile-distance="52">
-              <h3>06. Глиттер-бар</h3>
-              <p>Если вашему образу не хватает немного блеска, добавим его на месте. В зоне встречи гостей будут работать визажисты. Серебряные акценты, стразы и сияющие детали вполне уместны. Сегодня можно чуть больше, чем обычно.</p>
-            </li>
-            <li class="program__card" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
-              <h3>07. А теперь празднуем</h3>
-              <div>
+              <span class="program__number display" aria-hidden="true">06</span>
+              <h3>А теперь празднуем</h3>
+              <div class="program__copy">
                 <p>Официальная часть закончится, но вечер продолжится. Музыка, коктейли, танцы, фотографии и разговоры, на которые нам всегда не хватало времени в рамках проекта.</p>
                 <p>И ещё несколько сюрпризов, о которых вы узнаете на месте.</p>
               </div>
@@ -875,7 +891,7 @@ img { display: block; max-width: 100%; height: auto; }
         <figure class="guests__earring" data-reveal="right"><img src="img/landing/guests-earring.webp" width="760" height="974" alt="" loading="lazy" decoding="async"></figure>
         <figure class="guests__signature" data-reveal><img src="img/landing/guests-signature.webp" width="1300" height="827" alt="Тренер бренда BRONSUN" loading="lazy" decoding="async"></figure>
         <figure class="guests__stars" data-reveal="left"><img src="img/landing/guests-stars.webp" width="475" height="1141" alt="" loading="lazy" decoding="async"></figure>
-        <figure class="guests__mirror" data-reveal><img src="img/landing/guests-mirror.webp" width="965" height="823" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="guests__mirror" data-reveal><img src="img/landing/mirror-portrait-small.webp" width="850" height="1094" alt="" loading="lazy" decoding="async"></figure>
         <figure class="guests__silver" data-reveal="left"><img src="img/landing/guests-silver.webp" width="530" height="709" alt="" loading="lazy" decoding="async"></figure>
         <div class="forwhom__notes" data-reveal="right">
           <p>Для тех, кто приехал из другого города, чтобы<br class="desktop-break"> наконец-то познакомиться со своей командой лично.</p>
@@ -954,7 +970,7 @@ img { display: block; max-width: 100%; height: auto; }
   </section>
 
   <section class="finale layered" id="finale">
-    <div class="visual" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="img/landing/finale-small.webp"><img src="img/landing/finale.webp" width="1920" height="1791" alt="" loading="lazy" decoding="async"></picture></div>
+    <div class="visual" aria-hidden="true"><picture><source media="(max-width: 767px)" srcset="img/landing/mirror-portrait-small.webp"><img src="img/landing/mirror-portrait.webp" width="2178" height="2802" alt="" loading="lazy" decoding="async"></picture></div>
     <div class="finale__inner wrap">
       <h2 class="finale__title display">
         <span class="muted" data-reveal="right">Таким</span>
@@ -1077,7 +1093,10 @@ img { display: block; max-width: 100%; height: auto; }
     mobilePace: Number(scene.dataset.mobilePace) || 0,
     travel: 0,
     distance: 0,
-    top: 0
+    top: 0,
+    mobilePaged: false,
+    nativeProgress: 0,
+    nativeOffset: 0
   }));
   let frameId = 0;
   let measure = true;
@@ -1089,6 +1108,8 @@ img { display: block; max-width: 100%; height: auto; }
     const viewportHeight = window.innerHeight;
     const desktop = wide.matches;
     for (const item of scenes) {
+      const mobileProgram = Boolean(item.program) && !desktop && !reduced.matches;
+      if (item.program) item.scene.classList.toggle('is-mobile-paged', mobileProgram);
       const travel = item.track ? Math.max(0, item.track.scrollWidth - item.viewport.clientWidth) : 0;
       const frameHeight = item.frame.offsetHeight;
       if (item.scrollThrough) {
@@ -1096,13 +1117,16 @@ img { display: block; max-width: 100%; height: auto; }
         item.travel = active ? travel : 0;
         item.top = viewportHeight * .65;
         item.distance = active ? item.top + frameHeight - viewportHeight * .22 : 0;
-        item.scene.classList.toggle('is-scroll-linked', active);
-        if (active) item.viewport.scrollLeft = 0;
+        item.scene.classList.toggle('is-scroll-linked', active && desktop);
+        if (active && desktop) item.viewport.scrollLeft = 0;
         else item.scene.style.removeProperty('--track-x');
+        if (!active || desktop) item.nativeProgress = 0;
         continue;
       }
       const pace = desktop ? item.pace : item.mobilePace;
       const active = !reduced.matches && (item.swap || (pace > 0 && travel > 1)) && frameHeight < viewportHeight - 22;
+      item.mobilePaged = mobileProgram && active;
+      if (mobileProgram && !active) item.scene.classList.remove('is-mobile-paged');
       item.travel = active ? travel : 0;
       item.distance = active ? (item.swap ? Math.max(350, frameHeight * .95) : Math.max(195, travel * pace)) : 0;
       item.top = Math.max(0, (viewportHeight - frameHeight) / 2);
@@ -1205,6 +1229,23 @@ img { display: block; max-width: 100%; height: auto; }
           photo.style.setProperty('--photo-y', ((1 - alpha) * (enters ? 24 : -20)).toFixed(2) + 'px');
           photo.style.setProperty('--photo-x', ((1 - alpha) * (enters ? 64 : 34) * side).toFixed(2) + 'px');
         }
+      } else if (item.scrollThrough && !desktop) {
+        const nextProgress = item.travel * progress[index];
+        const delta = nextProgress - item.nativeProgress;
+        if (Math.abs(delta) < .01) return;
+        const scrollLeft = item.viewport.scrollLeft;
+        if (Math.abs(scrollLeft - item.nativeOffset) > .5) item.nativeOffset = scrollLeft;
+        // Add only the page-scroll delta, so ordinary frames preserve manual swipes.
+        item.nativeOffset = progress[index] === 0 || progress[index] === 1
+          ? nextProgress
+          : Math.max(0, Math.min(item.travel, item.nativeOffset + delta));
+        item.viewport.scrollLeft = item.nativeOffset;
+        item.nativeProgress = nextProgress;
+      } else if (item.mobilePaged) {
+        const page = progress[index] * (item.track.children.length - 1);
+        const indexBefore = Math.floor(page);
+        const transition = smooth(clamp((page - indexBefore - .22) / .56));
+        item.scene.style.setProperty('--track-x', (-(indexBefore + transition) * item.viewport.clientWidth).toFixed(2) + 'px');
       } else {
         item.scene.style.setProperty('--track-x', (-item.travel * progress[index]).toFixed(2) + 'px');
       }
@@ -1245,7 +1286,7 @@ img { display: block; max-width: 100%; height: auto; }
 
   for (const item of scenes) {
     item.viewport.addEventListener('keydown', event => {
-      if (!item.distance || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      if (!item.distance || (item.scrollThrough && !wide.matches) || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
       event.preventDefault();
       window.scrollBy({top: (event.key === 'ArrowRight' ? 1 : -1) * item.distance / 3, behavior: 'smooth'});
     });
