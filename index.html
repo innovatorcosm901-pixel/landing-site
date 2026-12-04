@@ -90,7 +90,7 @@ img { display: block; max-width: 100%; height: auto; }
   position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: clamp(48px, 3.08vw, 59px); width: min(100%, var(--button-width, 438px)); padding: 12px 16px;
-  color: #000; background: var(--teal); background: rgba(0,255,255,.7); backdrop-filter: blur(34.6px);
+  color: #000; background: var(--teal); background: rgba(0,255,255,.8); backdrop-filter: blur(34.6px);
   font: 500 clamp(12px, .6vw + 6px, 14px)/1.2 var(--display); letter-spacing: .02em; text-transform: uppercase; text-align: center;
   white-space: nowrap;
 }
@@ -314,7 +314,7 @@ img { display: block; max-width: 100%; height: auto; }
 .see__date { font-size: clamp(29px, 6.67vw, 128px); }
 .see__soon { text-align: right; margin: calc(34 * var(--u)) 0 0 auto; font-size: var(--medium); max-width: calc(1300 * var(--u)); }
 .see__actions { text-align: right; margin-top: calc(28 * var(--u)); }
-.see__actions .cta { --button-width: 572px; }
+.see__actions .cta { --button-width: max(300px, calc(574 * var(--u))); }
 
 .tickets, .finale { --ticket-seam-color: #0d0d0d; }
 .tickets {
@@ -331,7 +331,7 @@ img { display: block; max-width: 100%; height: auto; }
   font-size: clamp(31px, 10.42vw, 200px); white-space: nowrap;
   translate: 0 var(--ticket-drop, 0px);
   color: #fff; color: transparent;
-  background: linear-gradient(#060606 var(--ticket-seam, 53%), #fff var(--ticket-seam, 53%));
+  background: linear-gradient(#060606 var(--ticket-seam, var(--ticket-static-seam, 53%)), #fff var(--ticket-seam, var(--ticket-static-seam, 53%)));
   background-clip: text;
 }
 .tickets__lead { font-size: clamp(24px, 3.65vw, 70px); text-align: center; margin-top: max(calc(132 * var(--u)), calc(115 * var(--u) + 12px)); max-width: 1760px; }
@@ -365,8 +365,9 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .ticket-benefits li + li { margin-top: .32em; }
 .ticket-scroll.is-animated .ticket-benefits { grid-area: 1 / 1; justify-self: start; width: 55%; }
+.ticket-scroll.is-animated:not(.is-showing-benefits) .ticket-benefits { pointer-events: none; }
 .ticket__cta .cta { --button-width: 100%; }
-.ticket__cta { width: min(100%, clamp(280px, 29.7vw, 570px)); text-align: center; }
+.ticket__cta { width: min(100%, clamp(280px, 28.65vw, 550px)); text-align: center; }
 .ticket-note { margin-top: 13px; font-size: 16px; text-align: center; }
 
 .finale {
@@ -379,7 +380,7 @@ img { display: block; max-width: 100%; height: auto; }
   background:
     linear-gradient(var(--ticket-seam-color), #0d0d0de6 20%, #0d0d0d66 64%, transparent)
       top / 100% clamp(78px, calc(220 * var(--u)), 220px) no-repeat,
-    linear-gradient(to top, #060606, #050505 21.9%, transparent 50%);
+    var(--finale-bottom-fade, linear-gradient(to top, #060606, #050505 21.9%, transparent 50%));
 }
 .finale__inner { padding-block: calc(545 * var(--u)) calc(157 * var(--u)); }
 .finale__title { font-size: clamp(27px, 7.05vw, 135px); }
@@ -406,6 +407,7 @@ img { display: block; max-width: 100%; height: auto; }
 [data-parallax] { translate: 0 var(--parallax-y, 0px); }
 
 @media (min-width: 768px) {
+  .nav { gap: clamp(8px, .9375vw, 18px); }
   .hall__grid, .scale__lead, .venue__right, .dress__silver, .forwhom__lead, .forwhom__notes {
     font-size: clamp(14px, 1.4584vw, 28px);
   }
@@ -414,16 +416,20 @@ img { display: block; max-width: 100%; height: auto; }
   .venue__scene { aspect-ratio: 1920 / 1288; }
   .dress { aspect-ratio: 1920 / 1946; }
   .see { aspect-ratio: 1920 / 1576; }
-  .hero__inner { min-height: 0; padding-top: calc(190 * var(--u)); }
+  .hero__inner { min-height: 0; padding-top: calc(244 * var(--u)); }
   .hero__title { row-gap: 0; line-height: 1.2; }
   .hero__title span:first-child { margin-inline-start: calc(-7 * var(--u)); }
-  .hero__detail { width: min(100%, max(345px, calc(598 * var(--u)))); padding-left: calc(31 * var(--u)); margin-top: calc(43 * var(--u)); }
+  .hero__title span:nth-child(2) { margin-inline-end: calc(-13 * var(--u)); }
+  .hero__detail { width: min(100%, max(345px, calc(598 * var(--u)))); padding-left: calc(31 * var(--u)); margin-top: calc(30 * var(--u)); }
   .hero__lead { line-height: 1.2; transform-origin: left center; }
 
   .meet__inner { grid-template-rows: calc(133 * var(--u)) auto auto; align-content: start; }
   .meet__lead { line-height: 1.1; transform-origin: left center; }
   .meet__title { line-height: 1.1; margin-inline-end: calc(22 * var(--u)); }
-  .meet__aside { grid-column: 3/-1; max-width: max(582px, calc(1092 * var(--u))); line-height: 1.2; transform-origin: right center; }
+  .meet__aside { grid-column: 3/-1; max-width: max(582px, calc(1092 * var(--u))); margin-inline-end: calc(6 * var(--u)); line-height: 1.2; transform-origin: right center; }
+  .party { isolation: auto; }
+  .party::before, .party::after { z-index: 0; }
+  .hall__inner, .party .reasons { position: relative; z-index: 2; }
   .hall__inner { padding-top: calc(75 * var(--u)); }
   .hall__title { padding-left: calc(87 * var(--u)); }
   .hall__title span { display: inline-block; margin-inline-start: calc(12 * var(--u)); }
@@ -463,11 +469,12 @@ img { display: block; max-width: 100%; height: auto; }
   .venue__labels { padding-bottom: calc(75 * var(--u)); }
   .venue__title, .venue__sub, .program__title { line-height: 1.1; }
   .venue__body { grid-template-columns: minmax(0, 45%) minmax(0, 1fr); gap: 0; }
-  .venue__right { margin-top: calc(158 * var(--u)); gap: calc(63 * var(--u)); line-height: 1; }
+  .venue__collage > :nth-child(2) { margin-inline-start: calc(-160 * var(--u)); }
+  .venue__right { margin-top: calc(13 * var(--u)); padding-bottom: calc(129 * var(--u)); gap: calc(63 * var(--u)); line-height: 1; }
   .venue__right p + p { margin-top: calc(24 * var(--u)); }
   .program {
     --program-u: min(var(--u), max(.43px, (100svh - 36px) / 1044));
-    padding-block: 0 calc(165 * var(--u));
+    padding-block: calc(12 * var(--u)) calc(165 * var(--u));
   }
   .program__title { font-size: calc(140 * var(--program-u)); }
   .program .scroll-window { width: min(calc(100% - 2 * var(--edge)), 2012px); margin-inline: auto; }
@@ -504,8 +511,13 @@ img { display: block; max-width: 100%; height: auto; }
 
   .tickets__title { margin-top: calc(-106 * var(--u)); line-height: 1.1; }
   .tickets__lead { margin-inline-end: calc(34 * var(--u)); line-height: 1.1; }
-  .finale { grid-template-columns: minmax(0, 1fr); align-items: center; }
-  .finale__inner { padding-block: 0 calc(170 * var(--u)); }
+  .ticket__cta { margin-inline-end: calc(20 * var(--u)); }
+  .finale {
+    grid-template-columns: minmax(0, 1fr); align-items: end; aspect-ratio: 1921 / 1809;
+    --finale-bottom-fade: linear-gradient(transparent 62%, #050505 99%);
+  }
+  .finale .visual { bottom: auto; height: auto; aspect-ratio: 1921 / 2426; }
+  .finale__inner { padding-block: 0 calc(217 * var(--u)); }
   .finale__title, .finale__sign { margin-inline-start: calc(-17 * var(--u)); }
   .finale__title { font-size: min(7.292vw, 140px); line-height: 1.1; }
   .finale__title span { white-space: nowrap; }
@@ -517,6 +529,9 @@ img { display: block; max-width: 100%; height: auto; }
   :root { --m: clamp(.87px, 100vw / 390, 1.24px); --edge: clamp(12px, 3.08vw, 20px); --copy: clamp(14px, 3.59vw, 16px); }
   .ticker { height: calc(18 * var(--m)); }
   .ticker-track span { font-size: clamp(10px, 2.56vw, 12px); }
+  .cta { min-height: calc(42 * var(--m)); padding-block: 8px; }
+  .nav { justify-content: space-between; padding-block: calc(15 * var(--m)); }
+  .nav .cta { width: calc(162 * var(--m)); min-height: calc(42 * var(--m)); }
   .menu-panel__inner { grid-template-columns: 29% minmax(0, 1fr); min-height: 240px; padding-block: 70px 30px; }
   .menu-art--portrait { width: 24%; max-width: 124px; top: 65px; left: 3%; }
   .menu-art--blue { width: 16%; max-width: 84px; top: 120px; left: 11%; }
@@ -526,16 +541,20 @@ img { display: block; max-width: 100%; height: auto; }
   .hero .visual img { object-position: 63% center; }
   .hero__inner { align-content: start; padding-block: calc(356 * var(--m)) 34px; }
   .hero__title { row-gap: calc(4 * var(--m)); font-size: clamp(34px, 10.26vw, 48px); line-height: 1.15; }
+  .hero__title span:nth-child(2) { margin-inline-end: calc(22 * var(--m)); }
   .hero__title span, .meet__title, .hall__title, .scale__title, .numbers__title, .forwhom__title, .tickets__title, .finale__title span, .program__title, .program__card h3 { scale: none; }
-  .hero__detail { grid-column: 1/-1; width: min(100%, 468px); padding: 0; margin-top: calc(14 * var(--m)); }
+  .hero__detail { grid-column: 1/-1; width: 100%; padding: 0; margin-top: calc(21 * var(--m)); }
   .hero__lead { font-size: clamp(12px, 3.08vw, 15px); line-height: 1.16; }
-  .hero__detail .cta { --button-width: 218px; margin-top: 13px; padding-inline: 8px; }
+  .hero__detail .cta { --button-width: 100%; height: auto; margin-top: calc(33 * var(--m)); padding-inline: 8px; }
+  .hero__detail .cta .arrow { display: none; }
   .meet { min-height: calc(715 * var(--m)); }
   .stars { background-image: url("img/landing/stars-small.webp"); }
-  .meet .stars { height: 85%; }
+  .meet .stars { height: 85%; mask-image: linear-gradient(transparent, #000 15%, #000 86%, transparent); }
   .meet__inner { display: block; position: relative; padding-block: calc(98 * var(--m)) 0; }
-  .meet__lead { max-width: 93%; font-size: var(--copy); }
-  .meet__aside { max-width: calc(280 * var(--m)); margin-left: auto; margin-top: 12px; font-size: clamp(12px, 3.08vw, 15px); }
+  .meet__lead { max-width: 100%; font-size: calc(14 * var(--m)); line-height: 1.1; }
+  .meet__lead .accent { white-space: nowrap; }
+  .meet__date-line { display: block; margin-top: calc(8 * var(--m)); }
+  .meet__aside { max-width: calc(280 * var(--m)); margin-top: 12px; text-align: left; font-size: clamp(12px, 3.08vw, 15px); }
   .meet__title { margin-top: calc(83 * var(--m)); font-size: clamp(29px, 9.74vw, 44px); }
   .meet__shot { position: relative; inset: auto; width: calc(370 * var(--m)); margin: calc(38 * var(--m)) 0 0 30%; }
   .party { --party-fade-out: calc(52 * var(--m)); }
@@ -550,7 +569,7 @@ img { display: block; max-width: 100%; height: auto; }
   }
   .hall__inner { padding-block: 4px calc(22 * var(--m)); }
   .hall__title { padding-left: 0; font-size: clamp(30px, 9.74vw, 44px); }
-  .hall__grid { grid-template-columns: minmax(0, 1fr); gap: calc(34 * var(--m)); margin-top: 12px; }
+  .hall__grid { grid-template-columns: minmax(0, 1fr); gap: calc(44 * var(--m)); margin-top: 12px; font-size: max(12px, calc(14 * var(--m))); line-height: 1; }
   .hall__grid p:first-child { max-width: calc(332 * var(--m)); }
   .hall__grid p:last-child { max-width: calc(281 * var(--m)); margin: 0 0 0 auto; }
   .carousel__caption { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
@@ -565,9 +584,9 @@ img { display: block; max-width: 100%; height: auto; }
   .carousel__item:nth-child(odd) { width: calc(152 * var(--m)); }
   .scale__inner { padding-block: calc(112 * var(--m)) calc(42 * var(--m)); }
   .scale__title { font-size: clamp(27px, 8.2vw, 38px); }
-  .scale__lead { width: min(86%, 480px); margin: 16px 0 calc(45 * var(--m)) auto; }
+  .scale__lead { width: min(100%, calc(317 * var(--m))); margin: 16px 0 calc(45 * var(--m)) auto; font-size: max(12px, calc(14 * var(--m))); line-height: 1; }
   .scale__media { --photo-frame: clamp(315px, 94.4vw, 486px); }
-  .scale__caption { inset: auto 0 12% auto; width: 62%; padding: 0; font-size: clamp(11px, 3.08vw, 14px); }
+  .scale__caption { inset: auto auto 12% 38%; width: min(62%, calc(205 * var(--m))); padding: 0; font-size: clamp(11px, 3.08vw, 14px); }
   .scale__caption span { margin-top: .5em; }
   .scale__earring { width: 69%; margin-inline-start: calc(-12 * var(--m)); }
   .scale__blue { width: 43%; left: 81%; bottom: 12%; }
@@ -593,85 +612,129 @@ img { display: block; max-width: 100%; height: auto; }
   .mobile-break { display: initial; }
   .desktop-break { display: none; }
   .venue { background: #0e0e0e; }
-  .venue__scene { min-height: calc(440 * var(--m)); }
-  .venue__scene::after { background: linear-gradient(#25252599 0%, transparent 50%, #0e0e0e 98%); }
-  .venue__labels { padding-block: 45px 0; }
+  .venue__scene { min-height: calc(580 * var(--m)); overflow: visible; }
+  .venue__scene .visual img { object-position: 32% center; }
+  .venue__scene::after { background: linear-gradient(178.13deg, #252525 1.53%, transparent 49.86%, #0f0f0f 98.42%); }
+  .venue__labels { padding-block: 45px 0; margin-bottom: calc(-17 * var(--m)); }
   .venue__title {
     width: max-content; text-align: left; font-size: clamp(21px, 7.18vw, 34px); white-space: nowrap;
     scale: .84 1; transform-origin: left center;
   }
   .venue__sub { margin-top: 6px; font-size: clamp(18px, 6.15vw, 29px); }
-  .venue__story { display: block; width: max-content; margin-top: 14px; color: var(--teal); font-size: clamp(22px, 6.65vw, 33px); scale: .9 1; transform-origin: left center; }
+  .venue__story {
+    display: block; width: max-content; margin-top: 14px; color: var(--teal);
+    font-size: min(calc(38 * var(--m)), calc((100vw - 2 * var(--edge)) / 15.5)); line-height: 1.2;
+  }
   .venue__body { display: block; padding-block: calc(46 * var(--m)) calc(65 * var(--m)); }
   .venue__collage { width: 100%; grid-template-columns: repeat(2, 60%); margin-left: -18%; }
   .venue__collage > :first-child { width: 100%; margin: calc(100 * var(--m)) 0 0; }
   .venue__right { margin: calc(28 * var(--m)) 0 0 auto; width: 100%; gap: 16px; }
-  .venue__right > div { max-width: calc(327 * var(--m)); }
+  .venue__right > div { max-width: calc(288 * var(--m)); font-size: max(12px, calc(14 * var(--m))); line-height: 1; }
+  .venue__projections { display: block; margin-top: calc(10 * var(--m)); }
+  .venue__right p + p { display: none; }
   .venue__right figure { width: 100%; }
-  .program { padding-block: 0 calc(64 * var(--m)); scroll-margin-top: calc(60 * var(--m)); }
+  .program {
+    position: relative; isolation: isolate;
+    padding-block: 0 calc(100 * var(--m)); scroll-margin-top: calc(60 * var(--m));
+  }
+  .program::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    inset: auto calc(-68 * var(--m)) calc(-54 * var(--m)) calc(-51 * var(--m));
+    height: calc(244 * var(--m)); background: #0d0d0d; filter: blur(calc(9 * var(--m)));
+  }
   .program__title {
-    margin-inline-start: 0; font-size: calc(38 * var(--m)); line-height: 1.1; text-align: left;
+    width: fit-content; margin-inline: auto;
+    font-size: calc(38 * var(--m)); line-height: 1.1; text-align: center;
+    background-image: linear-gradient(90.32deg, #bebebe .28%, #fff 59.29%, #585858 114.99%);
   }
   .program .scroll-window { overflow: clip; }
-  .program__track { display: grid; width: 100%; gap: calc(18 * var(--m)); margin-top: calc(16 * var(--m)); padding-inline: var(--edge); }
+  .program .wrap, .program__track { padding-inline: 12px; }
+  .program__track { display: grid; width: 100%; gap: calc(18 * var(--m)); margin-top: calc(16 * var(--m)); }
   .program__card {
-    min-height: calc(463 * var(--m));
-    padding: calc(40 * var(--m)) calc(16 * var(--m)); border-radius: calc(10 * var(--m));
+    min-height: calc(410 * var(--m));
+    padding: calc(24 * var(--m)) calc(18 * var(--m)) calc(18 * var(--m)) calc(39 * var(--m));
+    border-radius: calc(10 * var(--m));
+    text-shadow: none;
   }
+  .program__number, .program__card h3 { margin-inline-start: calc(-3 * var(--m)); }
   .program__number { font-size: calc(70 * var(--m)); }
   .program__card h3 { margin-top: calc(6 * var(--m)); font-size: calc(24 * var(--m)); }
-  .program__copy { max-width: calc(260 * var(--m)); margin-top: calc(38 * var(--m)); font-size: clamp(14px, 4.1vw, 18px); line-height: 1; }
-  .dress { min-height: 0; }
-  .dress .visual { height: calc(786 * var(--m)); }
+  .program__card .program__long-heading {
+    /* The longest word needs about 13.5 em in Normalidad. */
+    margin-inline-end: calc(-12 * var(--m));
+    font-size: min(calc(24 * var(--m)), calc((100vw - 24px - 42 * var(--m)) / 13.5));
+  }
+  .program__copy { max-width: calc(262 * var(--m)); margin-top: calc(11 * var(--m)); font-size: max(14px, calc(16 * var(--m))); line-height: 1; }
+  .program__card p + p { margin-top: calc(25 * var(--m)); }
+  .mobile-phrase { white-space: nowrap; }
+  .dress { min-height: 0; background: #0a0a0a; }
+  .dress .visual { top: calc(36 * var(--m)); height: calc(786 * var(--m)); mask-image: linear-gradient(transparent, #000 calc(85 * var(--m))); }
   .dress .visual img { object-position: center bottom; }
-  .dress::after { inset: 0; background: linear-gradient(#0009 0%, transparent 15%, transparent 51%, #0a0a0a 70%) 0 0 / 100% 100% no-repeat, linear-gradient(134.42deg, rgba(17, 17, 17, .9) 4.76%, rgba(0, 0, 0, 0) 35.44%, rgba(0, 0, 0, .9) 83.37%) 0 0 / 100% 100% no-repeat; }
-  .dress__inner { padding-block: calc(393 * var(--m)) calc(49 * var(--m)); }
+  .dress::after {
+    inset: 0;
+    background: linear-gradient(#0a0a0a, transparent 20%, transparent 48%, #0a0a0a 86%)
+      top / 100% calc(850 * var(--m)) no-repeat;
+  }
+  .dress__inner { padding-block: 0 calc(54 * var(--m)); }
   .dress__title { font-size: clamp(32px, 9.74vw, 45px); }
-  .dress__kicker { width: min(100%, calc(327 * var(--m))); margin-top: 24px; font-size: calc(24 * var(--m)); line-height: 1.1; }
-  .dress__code { margin-top: calc(54 * var(--m)); font-size: calc(38 * var(--m)); line-height: .79; }
-  .dress__code-label { display: block; width: min(100%, calc(345 * var(--m))); margin-inline-start: auto; line-height: .71; }
-  .dress__code-style { display: block; width: min(100%, calc(287 * var(--m))); margin-top: calc(45 * var(--m)); text-align: left; }
-  .dress__silver { width: min(86%, calc(289 * var(--m))); margin-top: calc(40 * var(--m)); }
-  .dress__text { width: min(100%, calc(327 * var(--m))); margin: calc(48 * var(--m)) auto 0; font-size: clamp(21px, 6.15vw, 29px); }
-  .forwhom { padding-block: calc(35 * var(--m)) calc(55 * var(--m)); background: #0a0a0a; }
+  .dress__kicker { width: min(100%, calc(327 * var(--m))); margin-top: calc(419 * var(--m)); font-size: calc(24 * var(--m)); line-height: 1.1; }
+  .dress__code { margin-top: calc(54 * var(--m)); font-size: calc(38 * var(--m)); line-height: .98; }
+  .dress__code-label { display: block; }
+  .dress__code-style { display: block; width: min(100%, calc(287 * var(--m))); margin-top: calc(40 * var(--m)); text-align: left; }
+  .dress__silver { width: min(100%, calc(333 * var(--m))); margin: calc(6 * var(--m)) 0 0; text-align: left; font-size: max(12px, calc(14 * var(--m))); line-height: 1; }
+  .dress__text { width: 100%; margin: calc(56 * var(--m)) auto 0; font-size: min(calc(24 * var(--m)), 6.15vw); line-height: 1.1; text-align: center; }
+  .forwhom { padding-block: calc(35 * var(--m)) calc(24 * var(--m)); background: #0a0a0a; }
   .forwhom__title { font-size: clamp(27px, 8.72vw, 40px); }
-  .forwhom__lead { width: min(92%, calc(289 * var(--m))); margin-top: 20px; }
-  .forwhom__stage { min-height: 0; margin-top: 0; padding-top: 38px; }
-  .guests__small { margin-top: -22px; }
-  .guests__earring { margin-left: -25%; }
-  .guests__signature { grid-column: 3/-1; margin-top: 10px; }
-  .guests__stars { margin-right: -15%; }
-  .guests__mirror { grid-column: 5/11; margin-top: -15%; }
-  .guests__silver { margin-top: -33%; }
-  .forwhom__notes { grid-column: 1/10; grid-row: 3; margin-top: 18px; }
+  .forwhom__lead { width: min(100%, calc(242 * var(--m))); margin-top: calc(14 * var(--m)); font-size: max(12px, calc(14 * var(--m))); line-height: 1; }
+  .forwhom__stage { position: relative; grid-template: minmax(calc(355 * var(--m)), auto) auto auto / minmax(0, 1fr); min-height: 0; margin-top: 0; }
+  .guests__small { position: absolute; top: calc(-86 * var(--m)); left: calc(-44 * var(--m)); width: calc(127 * var(--m)); margin: 0; }
+  .guests__earring { display: none; }
+  .guests__signature { grid-area: 1 / 1; align-self: center; width: calc(100% + 2 * var(--edge)); margin: 0 calc(-1 * var(--edge)); }
+  .forwhom__notes { grid-area: 2 / 1; width: min(100%, calc(322 * var(--m))); margin: 0 0 calc(24 * var(--m)); font-size: max(12px, calc(14 * var(--m))); line-height: 1.2; }
+  .forwhom__notes .desktop-break { display: initial; }
+  .guests__stars { grid-area: 3 / 1; justify-self: end; width: calc(166 * var(--m)); margin: 0; }
+  .guests__silver { grid-area: 3 / 1; width: calc(230 * var(--m)); margin: calc(17 * var(--m)) 0 0 calc(-20 * var(--m)); }
+  .guests__stars img, .guests__silver img { width: 100%; object-fit: cover; }
+  .guests__stars img { height: calc(242 * var(--m)); }
+  .guests__silver img { height: calc(334 * var(--m)); }
+  .guests__mirror { grid-area: 3 / 1; z-index: 2; justify-self: center; width: min(100%, calc(320 * var(--m))); margin: calc(290 * var(--m)) 0 calc(50 * var(--m)) calc(18 * var(--m)); }
+  .guests__mirror img { width: 100%; aspect-ratio: 320 / 242; rotate: -6.81deg; }
   .plan__background img { object-position: 34% center; }
-  .plan__inner { padding-block: calc(32 * var(--m)) calc(48 * var(--m)); }
+  .plan__background { mask-image: linear-gradient(transparent 8%, #000 59%, #000 82%, transparent); }
+  .plan__inner { padding-block: 0 calc(190 * var(--m)); }
   .plan__title { font-size: calc(28 * var(--m)); }
   .plan__title-line { scale: none; white-space: normal; }
-  .plan__title-line--top { text-align: right; }
+  .plan__title-line--top { margin-inline-start: 0; text-align: left; }
   .plan__body { grid-template-columns: minmax(0, 1fr); min-height: 0; margin-top: calc(16 * var(--m)); }
   .plan__texts { gap: calc(6 * var(--m)); }
   .plan__copy { font-size: clamp(12px, 3.08vw, 15px); scale: none; }
   .plan__copy--lead, .plan__copy--accent { width: 100%; }
   .plan__photo { grid-area: 2 / 1; }
-  .plan__photo--group { width: calc(224 * var(--m)); margin: calc(128 * var(--m)) 0 0 calc(-27 * var(--m)); rotate: -3.4deg; }
+  .plan__photo--group { width: calc(196 * var(--m)); margin: calc(128 * var(--m)) 0 0 calc(-22.5 * var(--m)); rotate: 7.84deg; }
   .plan__photo--sparkles { justify-self: end; width: calc(260 * var(--m)); margin: calc(44 * var(--m)) calc(-28 * var(--m)) 0 0; }
   .plan__quote-box { width: 100%; margin-top: calc(28 * var(--m)); }
   .plan__quote-lead { justify-self: end; max-width: 90%; font-size: clamp(15px, 5.13vw, 20px); text-align: right; scale: none; }
-  .plan__quote { margin-top: calc(70 * var(--m)); font-size: clamp(21px, 6.67vw, 26px); scale: none; }
-  .plan__quote span { display: block; font-size: 1.28em; }
+  .plan__quote { justify-self: start; margin-top: calc(70 * var(--m)); font-size: clamp(21px, 6.67vw, 26px); text-align: left; scale: none; }
+  .plan__quote span { display: block; font-size: clamp(31px, 11vw, 50px); }
   .plan__quote-box .cta { --button-width: 100%; margin-top: calc(30 * var(--m)); }
-  .see { min-height: calc(565 * var(--m)); }
-  .see__inner { padding-block: calc(24 * var(--m)) calc(106 * var(--m)); }
-  .see__lead { width: 93%; margin-top: 17px; }
-  .see__row { flex-wrap: wrap; margin-top: 28px; gap: 7px; }
-  .see__greeting { font-size: clamp(19px, 5vw, 37px); }
-  .see__soon { margin-top: 17px; max-width: 92%; }
-  .see__actions { margin-top: 17px; }
-  .see__actions .cta { width: min(100%, 290px); }
+  .see { display: flex; flex-direction: column; min-height: 0; background: #0f0f0f; }
+  .see::after { display: none; }
+  .see .visual { position: relative; order: 1; height: calc(798 * var(--m)); }
+  .see .visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0f0f0f, transparent 25%, #0f0f0f); }
+  .see__inner { padding-block: calc(6 * var(--m)) calc(75 * var(--m)); }
+  .see__title { font-size: min(calc(36 * var(--m)), 9.23vw); line-height: 1.1; }
+  .see__kicker { margin-top: calc(5 * var(--m)); font-size: min(calc(23 * var(--m)), 5.89vw); line-height: 1.1; }
+  .see__lead { width: 100%; margin-top: calc(16 * var(--m)); font-size: max(11px, calc(12 * var(--m))); line-height: 1.1; letter-spacing: -.012em; }
+  .see__lead-end { display: block; margin-top: calc(9 * var(--m)); }
+  .see__row { flex-direction: column; align-items: flex-start; margin-top: calc(61 * var(--m)); gap: 0; }
+  .see__greeting { font-size: calc(24 * var(--m)); line-height: 1.1; }
+  .see__date { font-size: calc(36 * var(--m)); line-height: 1.1; }
+  .see__soon { max-width: 100%; margin: calc(14 * var(--m)) 0 0; font-size: calc(24 * var(--m)); line-height: 1.1; text-align: left; color: #f2f2f2; background: none; }
+  .see__actions { margin-top: calc(12 * var(--m)); }
+  .see__actions .cta { --button-width: 100%; background: var(--teal); }
   .tickets__inner { padding-bottom: calc(55 * var(--m)); }
-  .tickets__title { margin-top: -.5em; font-size: clamp(29px, 9.23vw, 40px); scale: none; color: #fff; background: none; }
-  .tickets__lead { margin-top: calc(42 * var(--m)); font-size: clamp(21px, 6.15vw, 27px); line-height: 1.1; }
+  .tickets__title { --ticket-static-seam: 0%; margin-top: -.5em; font-size: clamp(29px, 9.23vw, 40px); line-height: 1.1; }
+  .tickets__lead { margin-top: calc(38 * var(--m)); font-size: min(calc(22 * var(--m)), 5.64vw); line-height: 1.1; }
   .tickets__lead span { color: inherit; }
   .ticket-scroll { margin-top: calc(34 * var(--m)); }
   .ticket-frame, .ticket-stage { gap: calc(38 * var(--m)); }
@@ -680,18 +743,22 @@ img { display: block; max-width: 100%; height: auto; }
     display: grid; justify-items: center; gap: calc(17 * var(--m)); width: min(100%, calc(321 * var(--m)));
     padding: 0; list-style: none; text-align: center; font-size: clamp(12px, 3.08vw, 15px); font-weight: 700; line-height: 1.14;
   }
-  .ticket-benefits li { max-width: calc(292 * var(--m)); }
+  .ticket-benefits li { max-width: 100%; }
   .ticket-benefits li + li { margin-top: 0; }
   .ticket__cta { width: 100%; }
   .ticket__cta .cta { background: var(--teal); }
-  .finale { min-height: 480px; }
-  .finale .visual img { object-fit: contain; object-position: center top; }
-  .finale__inner { padding-block: clamp(210px, 56vw, 400px) 52px; }
-  .finale__title { font-size: clamp(23px, 6.8vw, 32px); }
-  .finale__sign { margin-top: 29px; font-size: clamp(18px, 5.95vw, 25px); }
+  .finale { aspect-ratio: auto; min-height: calc(905 * var(--m)); }
+  .finale .visual { height: calc(775 * var(--m)); }
+  .finale .visual img { object-fit: cover; object-position: center top; }
+  .finale__inner { padding-block: calc(715 * var(--m)) calc(49 * var(--m)); }
+  .finale__title { font-size: min(calc(28 * var(--m)), calc((100vw - 2 * var(--edge)) / 13.15)); line-height: 1.1; }
+  .finale__title > :nth-child(-n + 2) { display: inline-block; }
+  .finale__title > :nth-child(3) { font-size: min(calc(24 * var(--m)), calc((100vw - 2 * var(--edge)) / 15.1)); }
+  .finale__title > :nth-child(4) { margin-top: calc(24 * var(--m)); font-size: min(calc(36 * var(--m)), calc((100vw - 2 * var(--edge)) / 10.12)); }
+  .finale__sign { margin-top: calc(4 * var(--m)); font-size: min(calc(23 * var(--m)), calc((100vw - 2 * var(--edge)) / 16.4)); }
   .footer__inner { padding-block: 32px 26px; gap: 22px; }
   .footer__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-block: 0; }
-  .footer__nav > :last-child { justify-self: start; }
+  .footer__nav > :nth-child(even) { justify-self: end; text-align: right; }
   .footer__legal { grid-template-columns: 1fr auto; }
   .footer__legal-links { grid-column: 1/-1; text-align: left; }
 }
@@ -701,7 +768,7 @@ img { display: block; max-width: 100%; height: auto; }
   .ticker.is-running .ticker-track, .cta:hover::after, .menu-panel { animation: none; }
   .burger span, .cta::before, .ticket__inner, .nav-links a { transition: none; }
   [data-reveal], [data-parallax] { opacity: 1; translate: none; }
-  .tickets__title { translate: none; --ticket-seam: 53% !important; }
+  .tickets__title { translate: none; --ticket-seam: var(--ticket-static-seam, 53%) !important; }
   .ticket__inner { transform: none; }
 }
 </style>
@@ -752,7 +819,7 @@ img { display: block; max-width: 100%; height: auto; }
         <span data-reveal="right" data-lag="2">для своих</span>
       </h1>
       <div class="hero__detail" data-reveal data-lag="3">
-        <p class="hero__lead small-display">Выпускной второго<br class="desktop-break"> сезона проекта<br class="desktop-break"> «Тренер бренда BRONSUN».</p>
+        <p class="hero__lead small-display">Выпускной второго<br class="desktop-break"> сезона<br class="mobile-break"> проекта<br class="desktop-break"> «Тренер бренда BRONSUN».</p>
         <a class="cta" href="#tickets"><span class="cta-label">Буду с вами</span> <svg class="arrow" viewBox="0 0 17 17" aria-hidden="true" focusable="false"><path d="M3 14 14 3M5.5 3H14v8.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
       </div>
     </div>
@@ -761,7 +828,7 @@ img { display: block; max-width: 100%; height: auto; }
   <section class="meet layered" id="meet">
     <div class="visual stars" aria-hidden="true"></div>
     <div class="meet__inner wrap">
-      <p class="meet__lead small-display" data-reveal="right">Мы знаем, сколько труда стоит<br class="desktop-break"> за вашими достижениями.<br class="desktop-break"> Поэтому <span class="accent">19 марта</span> никаких<br class="desktop-break"> заданий и дедлайнов.</p>
+      <p class="meet__lead small-display" data-reveal="right">Мы знаем, сколько труда стоит<br> за вашими достижениями.<br class="desktop-break"> <span class="meet__date-line">Поэтому <span class="accent">19 марта</span> никаких</span><br class="desktop-break"> заданий и дедлайнов.</p>
       <h2 class="meet__title display" data-reveal="left">Пора<br>увидеться</h2>
       <p class="meet__aside small-display" data-reveal>Красиво нарядиться, обнять тех, кого<br class="desktop-break"> до этого видели только на экране, и <span class="no-wrap">наконец-то</span><br class="desktop-break"> отпраздновать все, что у нас получилось.</p>
     </div>
@@ -773,7 +840,7 @@ img { display: block; max-width: 100%; height: auto; }
       <div class="hall__inner wrap">
         <h2 class="hall__title display" data-reveal="right">Из чатов —<br><span>в один зал</span></h2>
         <div class="hall__grid">
-          <p data-reveal>Только представьте: пока в одной части света кто-то<br class="desktop-break"> просыпался, в другой уже доснимали домашнее задание.<br class="desktop-break"> Мы встречались на эфирах, экспериментировали,<br class="desktop-break"> обсуждали работы и болели за своих.</p>
+          <p data-reveal>Только представьте: пока в одной части света<br class="mobile-break"> <span class="no-wrap">кто-то</span><br class="desktop-break"> просыпался, в другой уже доснимали домашнее задание.<br class="desktop-break"> Мы встречались на эфирах, экспериментировали,<br class="desktop-break"> обсуждали работы и болели за своих.</p>
           <p data-reveal data-lag="1">19 марта предлагаем отложить домашние задания, достать<br class="desktop-break"> наряды, для которых давно искали повод, и встретиться<br class="desktop-break"> с теми, кто за это время успел стать своим.</p>
         </div>
       </div>
@@ -807,7 +874,7 @@ img { display: block; max-width: 100%; height: auto; }
     <div class="visual stars" aria-hidden="true" data-parallax></div>
     <div class="scale__inner wrap">
       <h2 class="scale__title display silver" data-reveal="left">А теперь<br>представьте<br>масштаб</h2>
-      <p class="scale__lead" data-reveal>Когда вокруг вас участники одной команды, сложно представить,<br class="desktop-break"> сколько мастеров в других городах и странах в этот же момент<br class="desktop-break"> готовятся к съемкам, переснимают ролики и ждут результатов<br class="desktop-break"> очередного задания.</p>
+      <p class="scale__lead" data-reveal>Когда вокруг вас участники одной команды, сложно представить,<br class="desktop-break"> сколько мастеров в других городах и странах в этот же момент<br class="desktop-break"> готовятся<br class="mobile-break"> к съемкам, переснимают ролики и ждут результатов<br class="desktop-break"> очередного задания.</p>
       <div class="scale__media scroll-scene" data-scroll-swap>
         <div class="scroll-frame">
           <p class="scale__caption small-display" data-reveal data-mobile-reveal="left" data-mobile-distance="52">19 марта мы покажем проект целиком. <span>Его географию, лица, работы и истории,<br class="desktop-break"> которые мы прожили за два сезона.</span></p>
@@ -874,7 +941,7 @@ img { display: block; max-width: 100%; height: auto; }
       </div>
       <div class="venue__right">
         <div data-reveal="left">
-          <p>Для этого вечера мы хотим задействовать не только сцену, но и весь зал.<br class="desktop-break"> Объемные проекции на стенах, свет, звук и цифровые инсталляции будут<br class="desktop-break"> менять пространство на протяжении мероприятия.</p>
+          <p>Для этого вечера мы хотим задействовать не только сцену, но и весь зал.<br class="desktop-break"> <span class="venue__projections">Объемные проекции на стенах, свет, звук <span class="mobile-phrase">и цифровые</span> инсталляции будут<br class="desktop-break"> менять пространство на протяжении мероприятия.</span></p>
           <p>В какой-то момент вы окажетесь среди работ участников<br class="desktop-break"> проекта, в другой увидите на стенах лица знакомых мастеров,<br class="desktop-break"> а к концу вечера зал превратится в большой танцпол.</p>
         </div>
         <figure data-reveal data-lag="1"><img src="img/landing/venue-disco.webp" width="1000" height="427" alt="Зеркальный диско-шар" loading="lazy" decoding="async"></figure>
@@ -892,43 +959,43 @@ img { display: block; max-width: 100%; height: auto; }
               <span class="program__number display" aria-hidden="true">01</span>
               <h3>Момент<br class="desktop-break"> признания</h3>
               <div class="program__copy">
-                <p>Тот самый момент, которого многие из вас ждали последние месяцы.</p>
-                <p>На сцене отметим достижения участников проекта, поздравим амбассадоров, топ-амбассадоров и новых тренеров бренда.</p>
-                <p>И, конечно, поблагодарим тех, кто был рядом с вами на протяжении всего сезона.</p>
+                <p>Тот самый момент, которого многие <span class="mobile-phrase">из вас</span> ждали последние месяцы.</p>
+                <p><span class="mobile-phrase">На сцене</span> отметим достижения участников проекта, поздравим амбассадоров, топ-амбассадоров <span class="mobile-phrase">и новых</span> тренеров бренда.</p>
+                <p>И, конечно, поблагодарим тех, кто был рядом <span class="mobile-phrase">с вами</span> <span class="mobile-phrase">на протяжении</span> всего сезона.</p>
               </div>
             </li>
             <li class="program__card" data-swap-out=".40" data-swap-from="right" data-reveal data-lag="1" data-mobile-reveal="left" data-mobile-distance="52">
               <span class="program__number display" aria-hidden="true">02</span>
               <h3>Серебряная<br class="desktop-break"> дорожка</h3>
               <div class="program__copy">
-                <p>Вы два сезона создавали красивый контент, подбирали образы для моделей и искали удачные ракурсы.</p>
-                <p>В этот вечер главными героями съемки будете вы. Фотографы, видеографы и немного светской хроники BRONSUN.</p>
+                <p>Вы два сезона создавали красивый контент, подбирали образы <span class="mobile-phrase">для моделей</span> <span class="mobile-phrase">и искали</span> удачные ракурсы.</p>
+                <p><span class="mobile-phrase">В этот</span> вечер главными героями съемки будете вы. Фотографы, видеографы <span class="mobile-phrase">и немного</span> светской хроники BRONSUN.</p>
               </div>
             </li>
             <li class="program__card" data-swap-out=".68" data-swap-from="left" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
               <span class="program__number display" aria-hidden="true">03</span>
-              <h3>Иммерсивное шоу и стена воспоминаний</h3>
+              <h3 class="program__long-heading">Иммерсивное шоу <span class="mobile-phrase">и стена</span> воспоминаний</h3>
               <div class="program__copy">
-                <p>Главное открытие вечера. Покажем, какой путь мы прошли вместе, сколько людей стали частью проекта и сколько всего произошло за два сезона. Рассказывать больше пока не будем. Это нужно увидеть.</p>
-                <p>Соберем на одной стене фотографии, лучшие работы, знакомые лица и любимые моменты двух сезонов. Ищите себя, находите своих и обязательно фотографируйтесь.</p>
+                <p>Главное открытие вечера. Покажем, какой путь мы прошли вместе, сколько людей стали частью проекта <span class="mobile-phrase">и сколько</span> всего произошло <span class="mobile-phrase">за два</span> сезона. Рассказывать больше пока <span class="mobile-phrase">не будем</span>. Это нужно увидеть.</p>
+                <p>Соберем <span class="mobile-phrase">на одной</span> стене фотографии, лучшие работы, знакомые лица <span class="mobile-phrase">и любимые</span> моменты двух сезонов. Ищите себя, находите своих <span class="mobile-phrase">и обязательно</span> фотографируйтесь.</p>
               </div>
             </li>
             <li class="program__card" data-swap-in=".12" data-swap-from="right" data-reveal data-mobile-reveal="left" data-mobile-distance="52">
               <span class="program__number display" aria-hidden="true">04</span>
-              <h3>О будущем</h3>
-              <p class="program__copy">Приоткроем планы BRONSUN, расскажем о том, что готовим для мастеров, и поделимся новостями о развитии нашего сообщества.</p>
+              <h3><span class="mobile-phrase">О будущем</span></h3>
+              <p class="program__copy">Приоткроем планы BRONSUN, расскажем <span class="mobile-phrase">о том</span>, что готовим <span class="mobile-phrase">для мастеров</span>, <span class="mobile-phrase">и поделимся</span> новостями <span class="mobile-phrase">о развитии</span> нашего сообщества.</p>
             </li>
             <li class="program__card" data-swap-in=".40" data-swap-from="left" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
               <span class="program__number display" aria-hidden="true">05</span>
               <h3>Глиттер-бар</h3>
-              <p class="program__copy">Если вашему образу не хватает немного блеска, добавим его на месте. В зоне встречи гостей будут работать визажисты. Серебряные акценты, стразы и сияющие детали вполне уместны. Сегодня можно чуть больше, чем обычно.</p>
+              <p class="program__copy">Если вашему образу <span class="mobile-phrase">не хватает</span> немного блеска, добавим его <span class="mobile-phrase">на месте</span>. <span class="mobile-phrase">В зоне</span> встречи гостей будут работать визажисты. Серебряные акценты, стразы <span class="mobile-phrase">и сияющие</span> детали вполне уместны. Сегодня можно чуть больше, чем обычно.</p>
             </li>
             <li class="program__card" data-swap-in=".68" data-swap-from="right" data-reveal data-mobile-reveal="left" data-mobile-distance="52">
               <span class="program__number display" aria-hidden="true">06</span>
-              <h3>А теперь празднуем</h3>
+              <h3><span class="mobile-phrase">А теперь</span> празднуем</h3>
               <div class="program__copy">
-                <p>Официальная часть закончится, но вечер продолжится. Музыка, коктейли, танцы, фотографии и разговоры, на которые нам всегда не хватало времени в рамках проекта.</p>
-                <p>И еще несколько сюрпризов, о которых вы узнаете на месте.</p>
+                <p>Официальная часть закончится, <span class="mobile-phrase">но вечер</span> продолжится. Музыка, коктейли, танцы, фотографии <span class="mobile-phrase">и разговоры</span>, <span class="mobile-phrase">на которые</span> нам всегда <span class="mobile-phrase">не хватало</span> времени <span class="mobile-phrase">в рамках</span> проекта.</p>
+                <p><span class="mobile-phrase">И еще</span> несколько сюрпризов, <span class="mobile-phrase">о которых</span> вы узнаете <span class="mobile-phrase">на месте</span>.</p>
               </div>
             </li>
           </ul>
@@ -942,16 +1009,16 @@ img { display: block; max-width: 100%; height: auto; }
     <div class="dress__inner wrap">
       <h2 class="dress__title display" data-reveal="right">В чем<br>приходить</h2>
       <p class="dress__kicker display" data-reveal="right">Сегодня блистаем.<br>В буквальном смысле.</p>
-      <p class="dress__code display" data-reveal="left"><span class="dress__code-label silver">Дресс-код вечера —</span><br class="desktop-break"> <span class="dress__code-style"><span class="silver">Metallic</span> <span class="accent">Glam</span></span></p>
-      <p class="dress__silver" data-reveal>Серебро, хром, пайетки, металлизированные ткани, массивные украшения<br class="desktop-break"> и зеркальные аксессуары. Можно собрать образ целиком<br class="desktop-break"> в металлике или добавить сияющие детали к любимому черному наряду.</p>
-      <p class="dress__text display" data-reveal="right">Достаем из гардероба все то,<br class="desktop-break"> для чего обычно не находится<br class="desktop-break"> подходящего повода. Вот он.</p>
+      <p class="dress__code display" data-reveal="left" data-mobile-distance="0"><span class="dress__code-label silver">Дресс-код<br class="mobile-break"> вечера —</span><br class="desktop-break"> <span class="dress__code-style"><span class="silver">Metallic</span> <span class="accent">Glam</span></span></p>
+      <p class="dress__silver" data-reveal>Серебро, хром, пайетки, металлизированные ткани, массивные украшения<br class="desktop-break"> <span class="mobile-phrase">и зеркальные</span> аксессуары. Можно собрать образ целиком<br class="desktop-break"> <span class="mobile-phrase">в металлике</span> <span class="mobile-phrase">или добавить</span> сияющие детали <span class="mobile-phrase">к любимому</span> черному наряду.</p>
+      <p class="dress__text display" data-reveal="right">Достаем из<br class="mobile-break"> гардероба все то,<br> для чего обычно<br class="mobile-break"> не находится<br> подходящего<br class="mobile-break"> повода. Вот он.</p>
     </div>
   </section>
 
   <section class="forwhom" id="forwhom">
     <div class="wrap">
       <h2 class="forwhom__title display" data-reveal="left">Для кого<br>этот вечер?</h2>
-      <p class="forwhom__lead" data-reveal>Для участников проекта, тренеров, капитанов, экспертов и всех,<br class="desktop-break"> кто помогал создавать эту историю вместе с нами.</p>
+      <p class="forwhom__lead" data-reveal>Для участников проекта, тренеров, капитанов, экспертов и всех,<br> кто помогал создавать эту историю вместе с нами.</p>
       <div class="forwhom__stage">
         <figure class="guests__small" data-reveal="right"><img src="img/landing/guests-small.webp" width="469" height="573" alt="" loading="lazy" decoding="async"></figure>
         <figure class="guests__earring" data-reveal="right"><img src="img/landing/guests-earring.webp" width="760" height="974" alt="" loading="lazy" decoding="async"></figure>
@@ -960,7 +1027,7 @@ img { display: block; max-width: 100%; height: auto; }
         <figure class="guests__mirror" data-reveal><img src="img/landing/mirror-portrait-small.webp" width="850" height="1094" alt="" loading="lazy" decoding="async"></figure>
         <figure class="guests__silver" data-reveal="left"><img src="img/landing/guests-silver.webp" width="530" height="709" alt="" loading="lazy" decoding="async"></figure>
         <div class="forwhom__notes" data-reveal="right">
-          <p>Для тех, кто приехал из другого города, чтобы<br class="desktop-break"> <span class="no-wrap">наконец-то</span> познакомиться со своей командой лично.</p>
+          <p>Для тех, кто приехал из другого города, чтобы<br> <span class="no-wrap">наконец-то</span> познакомиться со своей командой<br class="mobile-break"> лично.</p>
           <p>Для тех, кто гордится своим результатом.<br class="desktop-break"> И для тех, кому еще предстоит осознать,<br class="desktop-break"> как далеко они продвинулись.</p>
         </div>
       </div>
@@ -979,15 +1046,15 @@ img { display: block; max-width: 100%; height: auto; }
       </h2>
       <div class="plan__body">
         <div class="plan__texts">
-          <p class="plan__copy plan__copy--lead" data-reveal="right">Первый выпускной проекта стал<br class="desktop-break"> одним из самых масштабных<br class="desktop-break"> событий brow-индустрии.</p>
-          <p class="plan__copy plan__copy--accent accent" data-reveal="left" data-lag="1">В 2027 году мы намерены<br class="desktop-break"> превзойти самих себя.</p>
+          <p class="plan__copy plan__copy--lead" data-reveal="right">Первый выпускной проекта стал<br> одним из самых масштабных<br> событий brow-индустрии.</p>
+          <p class="plan__copy plan__copy--accent accent" data-reveal="left" data-lag="1">В 2027 году мы намерены<br> превзойти самих себя.</p>
         </div>
         <figure class="plan__photo plan__photo--sparkles" data-reveal="left" data-lag="1"><img src="img/landing/scale-crystal.webp" width="680" height="747" alt="" loading="lazy" decoding="async"></figure>
         <figure class="plan__photo plan__photo--group" data-reveal><img src="img/landing/plan-group.webp" width="1280" height="1395" alt="Участницы в блестящих нарядах" loading="lazy" decoding="async"></figure>
       </div>
       <div class="plan__quote-box">
         <p class="plan__quote-lead display" data-reveal>В прошлый раз вы могли наблюдать.</p>
-        <p class="plan__quote display" data-reveal="right" data-lag="1">В этот раз станьте<br class="desktop-break"> частью <span>событий.</span></p>
+        <p class="plan__quote display" data-reveal="right" data-lag="1">В этот раз<br class="mobile-break"> станьте<br class="desktop-break"> частью <span>событий.</span></p>
         <a class="cta" href="#tickets" data-reveal data-lag="2">Хочу к вам <svg class="arrow" viewBox="0 0 17 17" aria-hidden="true" focusable="false"><path d="M3 14 14 3M5.5 3H14v8.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
       </div>
     </div>
@@ -998,10 +1065,10 @@ img { display: block; max-width: 100%; height: auto; }
     <div class="see__inner wrap">
       <h2 class="see__title display silver" data-reveal="right">До встречи.</h2>
       <p class="see__kicker display" data-reveal>Только для своих</p>
-      <p class="see__lead small-display" data-reveal>В этот раз не нужно готовить задание, искать модель<br class="desktop-break"> и переживать за дедлайны. Просто приезжайте.<br class="desktop-break"> Все остальное мы берем на себя.</p>
+      <p class="see__lead small-display" data-reveal>В этот раз не нужно готовить задание,<br class="mobile-break"> искать модель<br class="desktop-break"> и переживать за дедлайны.<br class="mobile-break"> Просто приезжайте.<br class="desktop-break"> <span class="see__lead-end">Все остальное мы берем на себя.</span></p>
       <div class="see__row">
         <p class="see__greeting display" data-reveal="right">До встречи</p>
-        <p class="see__date display accent" data-reveal="left"><time datetime="2027-03-19">19 марта.</time></p>
+        <p class="see__date display accent" data-reveal="left"><time datetime="2027-03-19">19 марта<span class="desktop-break">.</span></time></p>
       </div>
       <p class="see__soon display silver" data-reveal="left">Мы очень ждем<br>этого вечера.</p>
       <div class="see__actions"><a class="cta" href="#tickets">Подтвердить участие <svg class="arrow" viewBox="0 0 17 17" aria-hidden="true" focusable="false"><path d="M3 14 14 3M5.5 3H14v8.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
@@ -1011,7 +1078,7 @@ img { display: block; max-width: 100%; height: auto; }
   <section class="tickets" id="tickets">
     <div class="tickets__inner wrap">
       <h2 class="tickets__title display">Вы с нами?</h2>
-      <p class="tickets__lead display" data-reveal>Один вечер, ради которого<br class="desktop-break"> <span>стоит освободить<br class="desktop-break"> календарь,</span> запланировать<br class="desktop-break"> поездку и собрать красивый<br class="desktop-break"> образ.</p>
+      <p class="tickets__lead display" data-reveal data-mobile-distance="0">Один вечер, ради<br class="mobile-break"> которого<br class="desktop-break"> <span>стоит<br class="mobile-break"> освободить<br> календарь,</span><br class="mobile-break"> запланировать<br> поездку и собрать<br class="mobile-break"> красивый<br class="desktop-break"> образ.</p>
       <div class="ticket-scroll">
         <div class="ticket-frame">
           <div class="ticket-stage">
@@ -1048,7 +1115,7 @@ img { display: block; max-width: 100%; height: auto; }
         <span data-reveal="right" data-lag="2">вы еще не видели.</span>
         <span class="muted" data-reveal="right" data-lag="3">До встречи.</span>
       </h2>
-      <p class="finale__sign display accent" data-reveal="right">Только для своих</p>
+      <p class="finale__sign display accent" data-reveal="right">Только для своих<span class="mobile-break">.</span></p>
     </div>
   </section>
 </main>
@@ -1251,10 +1318,12 @@ img { display: block; max-width: 100%; height: auto; }
     const ticketProgress = ticketDistance > 0
       ? clamp((ticketPinTop - ticketScroll.getBoundingClientRect().top - scrollLag) / ticketDistance)
       : 0;
+    const ticketBenefitsStart = .53;
+    ticketScroll.classList.toggle('is-showing-benefits', ticketProgress > ticketBenefitsStart);
     const poses = elements.map(item => {
       if (!enabled) return { x: 0, y: 0, opacity: 1 };
       if (item.ticketBenefit && ticketDistance > 0) {
-        const opacity = smooth(clamp((ticketProgress - .53 - item.lag * .051) / .12));
+        const opacity = smooth(clamp((ticketProgress - ticketBenefitsStart - item.lag * .051) / .12));
         return { x: (opacity - 1) * 28, y: 0, opacity };
       }
       const box = item.element.getBoundingClientRect();
