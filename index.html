@@ -238,7 +238,11 @@ img { display: block; max-width: 100%; height: auto; }
 .venue__right figure { width: min(100%, 864px); }
 
 .program { --program-u: var(--u); background: #111; padding-block: calc(61 * var(--u)) calc(89 * var(--u)); scroll-margin-top: min(22vh, calc(160 * var(--u))); }
-.program__title { color: #515151; text-align: right; transform-origin: right center; }
+.program__title {
+  width: fit-content; margin-inline-start: auto; text-align: right; transform-origin: right center;
+  color: transparent; background: linear-gradient(108deg, #a9b5bc, #494f53 35%, #b4c0c6 65%, #f5f8f9);
+  background-clip: text;
+}
 .program__track { margin-top: calc(80 * var(--program-u)); gap: calc(16 * var(--program-u)); }
 .program__card {
   flex: none; display: grid; align-content: start; min-width: 0;
@@ -262,7 +266,10 @@ img { display: block; max-width: 100%; height: auto; }
 .dress__silver { margin: calc(36 * var(--u)) 0 0 auto; width: min(100%, calc(1015 * var(--u))); text-align: right; }
 .dress__text { margin-top: calc(55 * var(--u)); font-size: clamp(21px, 3.13vw, 60px); width: min(100%, 1650px); }
 
-.forwhom { overflow: clip; padding-block: calc(120 * var(--u)) calc(63 * var(--u)); background: #111; }
+.forwhom {
+  position: relative; overflow: clip; margin-top: -2px;
+  padding-block: calc(120 * var(--u)) calc(63 * var(--u)); background: #111;
+}
 .forwhom__title { text-align: right; font-size: var(--medium); transform-origin: right center; }
 .forwhom__lead { margin: calc(39 * var(--u)) 0 0 auto; text-align: right; width: min(100%, calc(870 * var(--u))); }
 .forwhom__stage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; align-items: start; min-height: calc(940 * var(--u)); margin-top: calc(-32 * var(--u)); }
@@ -458,10 +465,15 @@ img { display: block; max-width: 100%; height: auto; }
   .venue__body { grid-template-columns: minmax(0, 45%) minmax(0, 1fr); gap: 0; }
   .venue__right { margin-top: calc(158 * var(--u)); gap: calc(63 * var(--u)); line-height: 1; }
   .venue__right p + p { margin-top: calc(24 * var(--u)); }
-  .program { --program-u: min(var(--u), max(.43px, (100svh - 36px) / 1044)); }
+  .program {
+    --program-u: min(var(--u), max(.43px, (100svh - 36px) / 1044));
+    padding-block: 0 calc(165 * var(--u));
+  }
   .program__title { font-size: calc(140 * var(--program-u)); }
   .program .scroll-window { width: min(calc(100% - 2 * var(--edge)), 2012px); margin-inline: auto; }
   .program__track { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .program__copy { max-width: calc(472 * var(--program-u)); }
+  .program__card p + p { margin-top: calc(25 * var(--program-u)); }
   .program .is-program-swap .program__card { grid-row: 1; }
   .program .is-program-swap .program__card:nth-child(3n + 1) { grid-column: 1; }
   .program .is-program-swap .program__card:nth-child(3n + 2) { grid-column: 2; }
@@ -470,14 +482,14 @@ img { display: block; max-width: 100%; height: auto; }
   .dress__inner { padding-block: calc(625 * var(--u)) calc(96 * var(--u)); }
   .dress__title, .dress__kicker, .dress__code, .dress__text { line-height: 1.1; }
   .dress__kicker { margin-top: calc(93 * var(--u)); }
-  .dress__code { margin-top: calc(44 * var(--u)); }
-  .dress__silver { margin-top: calc(42 * var(--u)); width: min(100%, calc(998 * var(--u))); line-height: 1.2; }
+  .dress__code { margin-top: calc(44 * var(--u)); margin-inline-end: calc(26 * var(--u)); }
+  .dress__silver { margin-top: calc(42 * var(--u)); margin-inline-end: calc(6 * var(--u)); width: min(100%, calc(998 * var(--u))); line-height: 1.2; }
   .dress__text { margin-top: calc(65 * var(--u)); }
 
   .forwhom { padding-top: calc(37 * var(--u)); }
   .guests__small { margin-top: calc(-260 * var(--u)); }
-  .forwhom__title { line-height: 1.1; }
-  .forwhom__lead { margin-top: calc(16 * var(--u)); width: min(100%, calc(901 * var(--u))); line-height: 1.2; }
+  .forwhom__title { margin-inline-end: calc(6 * var(--u)); line-height: 1.1; }
+  .forwhom__lead { margin-top: calc(16 * var(--u)); margin-inline-end: calc(6 * var(--u)); width: min(100%, calc(901 * var(--u))); line-height: 1.2; }
   .forwhom__notes { margin-top: calc(35 * var(--u)); line-height: 1.2; }
   .forwhom__notes p + p { margin-top: calc(28 * var(--u)); }
   .plan__inner { padding-block: calc(263 * var(--u)) calc(179 * var(--u)); }
@@ -493,7 +505,7 @@ img { display: block; max-width: 100%; height: auto; }
   .tickets__title { margin-top: calc(-106 * var(--u)); line-height: 1.1; }
   .tickets__lead { margin-inline-end: calc(34 * var(--u)); line-height: 1.1; }
   .finale { grid-template-columns: minmax(0, 1fr); align-items: center; }
-  .finale__inner { padding-block: 0; }
+  .finale__inner { padding-block: 0 calc(170 * var(--u)); }
   .finale__title, .finale__sign { margin-inline-start: calc(-17 * var(--u)); }
   .finale__title { font-size: min(7.292vw, 140px); line-height: 1.1; }
   .finale__title span { white-space: nowrap; }
@@ -598,8 +610,7 @@ img { display: block; max-width: 100%; height: auto; }
   .venue__right figure { width: 100%; }
   .program { padding-block: 0 calc(64 * var(--m)); scroll-margin-top: calc(60 * var(--m)); }
   .program__title {
-    font-size: calc(38 * var(--m)); line-height: 1.1; text-align: left;
-    color: transparent; background: var(--silver); background-clip: text;
+    margin-inline-start: 0; font-size: calc(38 * var(--m)); line-height: 1.1; text-align: left;
   }
   .program .scroll-window { overflow: clip; }
   .program__track { display: grid; width: 100%; gap: calc(18 * var(--m)); margin-top: calc(16 * var(--m)); padding-inline: var(--edge); }
@@ -889,7 +900,10 @@ img { display: block; max-width: 100%; height: auto; }
             <li class="program__card" data-swap-out=".40" data-swap-from="right" data-reveal data-lag="1" data-mobile-reveal="left" data-mobile-distance="52">
               <span class="program__number display" aria-hidden="true">02</span>
               <h3>Серебряная<br class="desktop-break"> дорожка</h3>
-              <p class="program__copy">Вы два сезона создавали красивый контент, подбирали образы для моделей и искали удачные ракурсы. В этот вечер главными героями съемки будете вы. Фотографы, видеографы и немного светской хроники BRONSUN.</p>
+              <div class="program__copy">
+                <p>Вы два сезона создавали красивый контент, подбирали образы для моделей и искали удачные ракурсы.</p>
+                <p>В этот вечер главными героями съемки будете вы. Фотографы, видеографы и немного светской хроники BRONSUN.</p>
+              </div>
             </li>
             <li class="program__card" data-swap-out=".68" data-swap-from="left" data-reveal data-mobile-reveal="right" data-mobile-distance="52">
               <span class="program__number display" aria-hidden="true">03</span>
